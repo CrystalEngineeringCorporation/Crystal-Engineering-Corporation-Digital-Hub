@@ -70,7 +70,7 @@ export const APP_CATALOG: AppDefinition[] = [
     descriptionTh: 'เข้าถึงแผนงานโครงการ Gantt Chart และ S-Curve',
     category: 'engineering',
     icon: 'calendar-range',
-    // "Race to the finish line" progress dashboard (Claude artifact; needs Claude sign-in + sharing)
+    // "แผนงานโครงการ" (Project Schedule) dashboard (Claude artifact; needs Claude sign-in + sharing)
     url: 'https://claude.ai/artifact/L5DUdEKqVFBEvqKLmxRyCK',
     status: 'available',
     openMode: 'new-tab',
