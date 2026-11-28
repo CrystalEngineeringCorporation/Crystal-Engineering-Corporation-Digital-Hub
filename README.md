@@ -80,7 +80,7 @@ All applications are defined in **`src/config/apps.ts`**. The order of the array
 
 Set `url` to an absolute `https://…` address or a same-origin path such as `/projects/`. A path is resolved from the domain root, not from the GitHub Pages sub-path, so use full `https://` URLs on GitHub Pages. Only `http(s)` URLs and paths are accepted. Any other value (for example `javascript:`) is treated as an **Invalid URL** and is never opened. Do not put passwords, tokens or API keys in URLs.
 
-**Connected so far:** Crystal SiteView 360, BOQ & Estimation and Html-Opener, all hosted under `https://crystalengineeringcorporation.github.io/`. The other 11 entries still have an empty `url` and show **Not configured**. Fill in each `url` as the real applications become available.
+**Connected so far:** Crystal SiteView 360, BOQ & Estimation and Html-Opener, all hosted under `https://crystalengineeringcorporation.github.io/`, plus Planning & Scheduling, which opens the "Race to the finish line" progress dashboard hosted as a Claude artifact (`https://claude.ai/artifact/L5DUdEKqVFBEvqKLmxRyCK`; viewers must be signed in to Claude and have the artifact shared with them). The other 10 entries still have an empty `url` and show **Not configured**. Fill in each `url` as the real applications become available.
 
 ### In-browser Application Management (local demo)
 
