@@ -5,8 +5,6 @@
  * a concrete frame with rebar starters on steel scaffolding, a tower crane, a renovation
  * house on bamboo scaffolding, timber and rebar stacks, plus an engineer, a worker and an owner.
  */
-import { CONCRETE_TEXTURE } from './concreteTexture';
-
 const rnd = (seed: number) => {
   let s = seed;
   return () => (s = (s * 16807) % 2147483647) / 2147483647;
@@ -71,31 +69,6 @@ export function SiteScene() {
           <stop offset="0" stopColor="#5d7f93" />
           <stop offset="1" stopColor="#2b4656" />
         </linearGradient>
-        <linearGradient id="ss-pour" x1="0" x2="1">
-          <stop offset="0" stopColor="#d8d4cb" />
-          <stop offset=".35" stopColor="#b6b1a7" />
-          <stop offset="1" stopColor="#7d7970" />
-        </linearGradient>
-        <pattern id="ss-conc" width="64" height="64" patternUnits="userSpaceOnUse">
-          <image href={CONCRETE_TEXTURE} width="64" height="64" preserveAspectRatio="none" />
-          <animateTransform attributeName="patternTransform" type="translate" from="0 0" to="0 64" dur="1.6s" repeatCount="indefinite" />
-        </pattern>
-        <pattern id="ss-conc-still" width="64" height="64" patternUnits="userSpaceOnUse">
-          <image href={CONCRETE_TEXTURE} width="64" height="64" preserveAspectRatio="none" />
-        </pattern>
-        <linearGradient id="ss-pshade" x1="0" x2="1">
-          <stop offset="0" stopColor="#000" stopOpacity=".5" />
-          <stop offset=".16" stopColor="#000" stopOpacity=".06" />
-          <stop offset=".34" stopColor="#fff" stopOpacity=".2" />
-          <stop offset=".5" stopColor="#fff" stopOpacity="0" />
-          <stop offset=".82" stopColor="#000" stopOpacity=".22" />
-          <stop offset="1" stopColor="#000" stopOpacity=".55" />
-        </linearGradient>
-        <radialGradient id="ss-heap" cx=".45" cy=".2" r=".8">
-          <stop offset="0" stopColor="#fff" stopOpacity=".22" />
-          <stop offset=".5" stopColor="#000" stopOpacity="0" />
-          <stop offset="1" stopColor="#000" stopOpacity=".45" />
-        </radialGradient>
         <pattern id="ss-aac" width="64" height="28" patternUnits="userSpaceOnUse">
           <rect width="64" height="28" fill="#b9b5ab" />
           <rect x="1" y="1" width="30" height="12" fill="#ebe9e2" />
@@ -226,36 +199,6 @@ export function SiteScene() {
         {[928, 956, 1060, 1086].flatMap((x) =>
           [262, 298, 334].map((y) => <path key={`${x}-${y}`} d={`M${x - 5} ${y - 4}l10 8M${x + 5} ${y - 4}l-10 8`} stroke="#3a2a12" strokeWidth={1.6} />),
         )}
-      </g>
-
-      {/* Concrete waterfall: fresh concrete (paste + aggregate) spilling off the top slab, slumping into a heap */}
-      <g className="pour">
-        {/* tier 1: off the roof slab */}
-        <path d="M874 172 C871 190 876 206 872 222 C870 230 871 236 868 240 L944 240 C941 228 946 212 940 196 C937 186 940 178 938 172 Z" fill="url(#ss-conc)" />
-        <path d="M874 172 C871 190 876 206 872 222 C870 230 871 236 868 240 L944 240 C941 228 946 212 940 196 C937 186 940 178 938 172 Z" fill="url(#ss-pshade)" />
-        {/* tier 2: off the second slab, widening */}
-        <path d="M866 240 C862 270 868 300 858 330 C853 350 852 366 848 380 L966 380 C962 362 960 344 956 326 C950 298 956 268 946 240 Z" fill="url(#ss-conc)" />
-        <path d="M866 240 C862 270 868 300 858 330 C853 350 852 366 848 380 L966 380 C962 362 960 344 956 326 C950 298 956 268 946 240 Z" fill="url(#ss-pshade)" />
-        {/* lips where it rolls over each slab edge */}
-        <path d="M834 175 C846 160 926 156 942 170 C944 178 930 182 906 182 C878 182 846 182 834 175Z" fill="url(#ss-conc-still)" />
-        <path d="M834 175 C846 160 926 156 942 170" stroke="rgba(255,255,255,.55)" strokeWidth={1.2} fill="none" />
-        <path d="M852 244 C858 230 884 226 908 227 C936 228 954 234 960 244 C948 252 868 252 852 244Z" fill="url(#ss-conc-still)" />
-        <path d="M852 244 C858 230 884 226 908 227 C936 228 954 234 960 244" stroke="rgba(255,255,255,.5)" strokeWidth={1.2} fill="none" />
-        {/* wet sheen running down */}
-        <path className="pour__gloss" d="M884 174 C882 220 878 290 866 376" />
-        <path className="pour__gloss" d="M924 174 C926 230 934 300 946 376" style={{ animationDelay: '-.35s' }} />
-        <path className="pour__gloss pour__gloss--wide" d="M902 176 C900 240 902 300 900 378" style={{ animationDelay: '-.2s' }} />
-        {/* drip strands */}
-        <path className="pour__drip" d="M872 240 C870 262 874 282 868 300" />
-        <path className="pour__drip" d="M944 240 C948 256 944 270 950 288" style={{ animationDelay: '-.8s' }} />
-        {/* heap slumping on the ground */}
-        <path d="M824 384 C836 358 870 344 906 342 C944 344 978 358 992 384 Z" fill="url(#ss-conc-still)" />
-        <path d="M824 384 C836 358 870 344 906 342 C944 344 978 358 992 384 Z" fill="url(#ss-heap)" />
-        <ellipse className="pour__ripple" cx="906" cy="352" rx="40" ry="6" />
-        <ellipse className="pour__ripple pour__ripple--2" cx="906" cy="352" rx="40" ry="6" />
-        {[0, 1, 2, 3].map((k) => (
-          <circle key={k} className={`pour__drop pour__drop--${k}`} cx={872 + k * 22} cy={350} r={3.2 + (k % 2)} fill="url(#ss-conc-still)" />
-        ))}
       </g>
 
       {/* Site floodlight (glows at night) */}

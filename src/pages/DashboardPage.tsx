@@ -9,6 +9,7 @@ import { SiteScene } from '../components/site/SiteScene';
 import { DraftingBoard } from '../components/site/DraftingBoard';
 import { HouseSketch, PlanSketch } from '../components/site/SketchBackdrop';
 import { Spall } from '../components/site/damage';
+import { PourBand } from '../components/site/PourBand';
 import { useI18n } from '../i18n/useI18n';
 import { asset } from '../lib/asset';
 import { isLaunchable } from '../lib/launcher';
@@ -45,12 +46,13 @@ export function DashboardPage() {
           <p className="hero__text">
             {t.dashboard.intro}
           </p>
-          <Spall seed={3} w={260} h={200} className="hero__spall" />
           <div className="hero__actions">
             <Link to="/apps" className="btn btn--gold">
               <LayoutGrid size={16} aria-hidden="true" /> {t.common.browseApps}
             </Link>
+            <Spall seed={3} w={240} h={180} className="hero__spall" />
           </div>
+          <PourBand />
         </div>
         <img className="hero__logo" src={asset('brand/logo-gold-on-navy.jpg')} alt="" />
         <SiteScene />
