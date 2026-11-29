@@ -11,6 +11,7 @@ import { Topbar } from './Topbar';
 import { HazardTape } from './site/HazardTape';
 import { SiteGround } from './site/SiteGround';
 import { PageDamage } from './site/damage';
+import { SketchBackdrop } from './site/SketchBackdrop';
 
 export function AppShell() {
   const { pathname } = useLocation();
@@ -58,6 +59,7 @@ export function AppShell() {
             <Outlet />
           ) : (
             <div className="main__inner">
+              <SketchBackdrop />
               <PageDamage />
               <Outlet />
               <SiteGround />

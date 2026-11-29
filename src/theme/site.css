@@ -534,7 +534,8 @@ html[lang='th'] body {
   gap: 20px 32px;
   padding: 34px 40px 0;
   background: var(--crack-a, none) 40% 10% / 520px 420px, var(--formwork), var(--noise),
-    radial-gradient(ellipse at 78% 30%, var(--glow), transparent 60%), linear-gradient(180deg, var(--hero-a), var(--hero-b) 85%);
+    radial-gradient(ellipse at 78% 30%, var(--glow), transparent 60%),
+    linear-gradient(180deg, color-mix(in srgb, var(--hero-a) 48%, transparent), color-mix(in srgb, var(--hero-b) 82%, transparent) 88%);
   color: var(--text);
   border: 3px solid #000;
   box-shadow: var(--shadow), inset 0 0 0 1px var(--brass);
@@ -1236,6 +1237,159 @@ html[lang='th'] .app-card__title {
   filter: brightness(0.55);
 }
 
+
+/* sketch backdrop */
+/* ---------- Sketch backdrop: drawings pencilled / chalked on the wall ---------- */
+:root {
+  --sk-ink: rgba(34, 32, 28, 0.78);
+  --sk-fine: rgba(34, 32, 28, 0.42);
+  --sk-wash-a: rgba(214, 150, 70, 0.34);
+  --sk-wash-b: rgba(120, 110, 90, 0.24);
+  --sk-wash-c: rgba(80, 135, 160, 0.28);
+  --sk-pool: rgba(50, 160, 200, 0.42);
+  --sk-tree: rgba(60, 96, 44, 0.62);
+}
+:root[data-mode='night'] {
+  --sk-ink: rgba(238, 232, 214, 0.62);
+  --sk-fine: rgba(238, 232, 214, 0.3);
+  --sk-wash-a: rgba(255, 190, 100, 0.16);
+  --sk-wash-b: rgba(200, 200, 190, 0.06);
+  --sk-wash-c: rgba(120, 200, 255, 0.14);
+  --sk-pool: rgba(90, 200, 255, 0.24);
+  --sk-tree: rgba(170, 220, 150, 0.32);
+}
+.sketch-backdrop {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  margin-bottom: -100vh;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.sketch {
+  position: absolute;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.sketch--plan {
+  left: -30px;
+  top: 40px;
+  width: min(48vw, 680px);
+  transform: rotate(-7deg);
+  transform-origin: 0 0;
+}
+.sketch--house {
+  right: -10px;
+  top: 110px;
+  width: min(54vw, 820px);
+}
+.sk-wall {
+  stroke: var(--sk-ink);
+  stroke-width: 3.2;
+}
+.sk-line {
+  stroke: var(--sk-ink);
+  stroke-width: 1.4;
+}
+.sk-line--soft,
+.sk-water {
+  stroke-width: 1.1;
+}
+.sk-water {
+  stroke: var(--sk-ink);
+  opacity: 0.6;
+}
+.sk-fine {
+  stroke: var(--sk-fine);
+  stroke-width: 0.9;
+}
+.sk-cons {
+  stroke: var(--sk-fine);
+  stroke-width: 0.8;
+  stroke-dasharray: 1;
+}
+.sk-tree {
+  stroke: var(--sk-tree);
+  stroke-width: 1.1;
+}
+.sk-wash {
+  stroke: none;
+}
+.sk-wash--a {
+  fill: var(--sk-wash-a);
+}
+.sk-wash--b {
+  fill: var(--sk-wash-b);
+}
+.sk-wash--c,
+.sk-wash--glass {
+  fill: var(--sk-wash-c);
+}
+.sk-wash--pool {
+  fill: var(--sk-pool);
+}
+/* pencil draws in, holds, fades, redraws (40 s loop) */
+.sketch > * {
+  opacity: 0;
+  animation: sk-fade 40s linear infinite;
+  animation-delay: calc(var(--i, 0) * 0.22s);
+}
+.sketch > path[pathLength] {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: sk-fade 40s linear infinite, sk-draw 40s cubic-bezier(0.4, 0, 0.3, 1) infinite;
+  animation-delay: calc(var(--i, 0) * 0.22s);
+}
+@keyframes sk-fade {
+  0% {
+    opacity: 0;
+  }
+  1% {
+    opacity: 1;
+  }
+  60% {
+    opacity: 1;
+  }
+  64% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes sk-draw {
+  0% {
+    stroke-dashoffset: 1;
+  }
+  6% {
+    stroke-dashoffset: 0;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+@media (max-width: 900px) {
+  .sketch--plan {
+    width: 78vw;
+    opacity: 0.7;
+  }
+  .sketch--house {
+    width: 86vw;
+    top: auto;
+    bottom: 40px;
+    opacity: 0.7;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sketch > *,
+  .sketch > path[pathLength] {
+    animation: none;
+    opacity: 1;
+    stroke-dashoffset: 0;
+  }
+}
 
 /* ---------- Drafting board: 2D plan drawing itself + turning 3D model ---------- */
 :root {
