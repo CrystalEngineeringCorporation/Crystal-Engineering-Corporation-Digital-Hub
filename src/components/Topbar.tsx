@@ -1,4 +1,4 @@
-import { Bell, ChevronDown, ChevronRight, CircleUser, Info, Menu, Star } from 'lucide-react';
+import { Bell, ChevronDown, ChevronRight, CircleUser, Info, Menu } from 'lucide-react';
 import { useCallback, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import type { RouteMeta } from '../config/navigation';
@@ -55,10 +55,6 @@ export function Topbar({ meta, onOpenMobileNav }: Props) {
         <LanguageSwitch />
         <ThemeToggle />
 
-        <Link to="/favorites" className="icon-btn hide-sm" aria-label={t.nav.favorites} title={t.nav.favorites}>
-          <Star size={19} strokeWidth={1.8} />
-        </Link>
-
         <div className="menu-anchor">
           <button
             type="button"
@@ -87,7 +83,7 @@ export function Topbar({ meta, onOpenMobileNav }: Props) {
           <button
             type="button"
             className={`profile-btn${menu === 'profile' ? ' is-pressed' : ''}`}
-            aria-haspopup="menu"
+            aria-haspopup="dialog"
             aria-expanded={menu === 'profile'}
             aria-label={t.topbar.userMenu}
             onClick={() => toggle('profile')}
@@ -102,7 +98,7 @@ export function Topbar({ meta, onOpenMobileNav }: Props) {
             <ChevronDown size={15} className="hide-md" aria-hidden="true" />
           </button>
           {menu === 'profile' && (
-            <div className="popover popover--right menu-panel" role="menu" aria-label={t.topbar.userMenu}>
+            <div className="popover popover--right menu-panel" role="dialog" aria-label={t.topbar.userMenu}>
               <div className="menu-panel__profile">
                 <span className="avatar avatar--lg" aria-hidden="true">
                   <CircleUser size={24} strokeWidth={1.6} />
@@ -112,9 +108,6 @@ export function Topbar({ meta, onOpenMobileNav }: Props) {
                   <p className="menu-panel__sub">{t.topbar.notSignedIn}</p>
                 </div>
               </div>
-              <Link role="menuitem" to="/favorites" className="menu-item" onClick={close}>
-                <Star size={16} /> {t.topbar.myFavorites}
-              </Link>
               <p className="menu-panel__note">
                 <Info size={14} aria-hidden="true" />
                 {t.topbar.ssoNote}

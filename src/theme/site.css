@@ -1236,6 +1236,236 @@ html[lang='th'] .app-card__title {
   filter: brightness(0.55);
 }
 
+
+/* ---------- Drafting board: 2D plan drawing itself + turning 3D model ---------- */
+:root {
+  --bp-paper: #f4f1e6;
+  --bp-grid: rgba(22, 69, 126, 0.1);
+  --bp-ink: #16457e;
+  --bp-dim: #c2410c;
+  --bp-core: #f4f1e6;
+}
+:root[data-mode='night'] {
+  --bp-paper: #0e2a4f;
+  --bp-grid: rgba(160, 210, 255, 0.1);
+  --bp-ink: #e4efff;
+  --bp-dim: #ffb35c;
+  --bp-core: #0e2a4f;
+}
+.draft {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: 14px;
+  padding: 14px;
+  border: 3px solid #000;
+  background: var(--bolts), linear-gradient(rgba(21, 22, 22, 0.75), rgba(21, 22, 22, 0.75)), var(--rust-tex) 0 0 / 520px 520px, var(--steel);
+  box-shadow: var(--shadow), inset 0 0 0 1px var(--brass);
+}
+.draft__sheet {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 260px;
+  border: 2px solid #000;
+  background: linear-gradient(var(--bp-grid) 1px, transparent 1px) 0 0 / 17px 17px, linear-gradient(90deg, var(--bp-grid) 1px, transparent 1px) 0 0 / 17px 17px, var(--noise), var(--bp-paper);
+  box-shadow: inset 0 0 0 6px var(--bp-paper), inset 0 0 0 7px var(--bp-ink);
+}
+.draft__sheet svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 380px;
+}
+.draft__tag {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 1;
+  background: #111;
+  color: var(--hazard);
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 12.5px;
+  padding: 3px 9px;
+  transform: rotate(-2deg);
+  box-shadow: 2px 2px 0 var(--orange);
+}
+.draft__title {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  border: 2px solid #000;
+  background: var(--bp-paper);
+  color: var(--bp-ink);
+  font-family: var(--font-display);
+  font-size: 13px;
+}
+.draft__title > * {
+  padding: 6px 12px;
+  border-right: 1.5px solid currentColor;
+  white-space: nowrap;
+}
+.draft__title > *:last-child {
+  border-right: 0;
+  margin-left: auto;
+  font-family: var(--font-stencil);
+  font-weight: 900;
+  font-size: 18px;
+  line-height: 1;
+  align-self: center;
+}
+.draft__title b {
+  font-family: var(--font-stencil);
+  font-weight: 900;
+  font-size: 16px;
+  letter-spacing: 0.08em;
+}
+/* plan strokes */
+.draft__plan,
+.draft__model {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.draft__plan text {
+  fill: var(--bp-ink);
+  stroke: none;
+  font-family: var(--font-display);
+  text-anchor: middle;
+}
+.draft__wall {
+  stroke: var(--bp-ink);
+  stroke-width: 7;
+}
+.draft__wall-core {
+  stroke: var(--bp-core);
+  stroke-width: 3.6;
+}
+.draft__glass {
+  stroke: var(--bp-ink);
+  stroke-width: 1;
+}
+.draft__door,
+.draft__furn {
+  stroke: var(--bp-ink);
+  stroke-width: 1.3;
+}
+.draft__furn {
+  stroke-width: 1;
+}
+.draft__grid path {
+  stroke: var(--bp-ink);
+  stroke-width: 0.8;
+  opacity: 0.45;
+}
+.draft__grid circle {
+  stroke: var(--bp-ink);
+  stroke-width: 1.3;
+  fill: var(--bp-paper);
+}
+.draft__grid text {
+  font-size: 12px;
+  font-weight: 700;
+}
+.draft__dim path {
+  stroke: var(--bp-dim);
+  stroke-width: 1.1;
+}
+.draft__dim text {
+  fill: var(--bp-dim);
+  font-size: 12px;
+  font-weight: 600;
+}
+.draft__room {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+.draft__north circle,
+.draft__north path {
+  stroke: var(--bp-ink);
+  stroke-width: 1.2;
+}
+.draft__north path {
+  fill: var(--bp-ink);
+}
+.draft__north text {
+  font-size: 12px;
+  font-weight: 700;
+}
+/* draws itself, holds, wipes, redraws (26 s loop, 0.2 s stagger) */
+.draft__plan > * {
+  opacity: 0;
+  animation: draft-fade 26s linear infinite;
+  animation-delay: calc(var(--i, 0) * 0.2s);
+}
+.draft__plan path[pathLength] {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: draft-draw 26s linear infinite;
+  animation-delay: calc(var(--i, 0) * 0.2s);
+}
+.draft__plan > path[pathLength] {
+  animation: draft-fade 26s linear infinite, draft-draw 26s linear infinite;
+  animation-delay: calc(var(--i, 0) * 0.2s);
+}
+@keyframes draft-fade {
+  0% {
+    opacity: 0;
+  }
+  1.5% {
+    opacity: 1;
+  }
+  60% {
+    opacity: 1;
+  }
+  63% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes draft-draw {
+  0% {
+    stroke-dashoffset: 1;
+  }
+  5% {
+    stroke-dashoffset: 0;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+/* 3D */
+.draft__m-frame {
+  stroke: var(--bp-ink);
+  stroke-width: 1.4;
+}
+.draft__m-ground {
+  stroke: var(--bp-ink);
+  stroke-width: 0.6;
+  opacity: 0.3;
+}
+@media (max-width: 860px) {
+  .draft {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 10px;
+  }
+  .draft__title > *:nth-child(3),
+  .draft__title > *:nth-child(4) {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .draft__plan > *,
+  .draft__plan path[pathLength] {
+    animation: none;
+    opacity: 1;
+    stroke-dashoffset: 0;
+  }
+}
+
 /* ---------- Narrow screens ---------- */
 @media (max-width: 900px) {
   .scrim {

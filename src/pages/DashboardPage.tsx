@@ -6,6 +6,7 @@ import { DirectoryView, type CategoryFilter } from '../components/DirectoryView'
 import { EmptyState } from '../components/EmptyState';
 import { StatCard } from '../components/StatCard';
 import { SiteScene } from '../components/site/SiteScene';
+import { DraftingBoard } from '../components/site/DraftingBoard';
 import { Spall } from '../components/site/damage';
 import { useI18n } from '../i18n/useI18n';
 import { asset } from '../lib/asset';
@@ -45,9 +46,6 @@ export function DashboardPage() {
             <Link to="/apps" className="btn btn--gold">
               <LayoutGrid size={16} aria-hidden="true" /> {t.common.browseApps}
             </Link>
-            <Link to="/favorites" className="btn btn--on-dark">
-              <Star size={16} aria-hidden="true" /> {t.topbar.myFavorites}
-            </Link>
           </div>
         </div>
         <img className="hero__logo" src={asset('brand/logo-gold-on-navy.jpg')} alt="" />
@@ -86,6 +84,8 @@ export function DashboardPage() {
           tag={t.dashboard.tagNotConnected}
         />
       </section>
+
+      <DraftingBoard />
 
       <div className="split">
         <section className="panel" aria-labelledby="fav-title">
