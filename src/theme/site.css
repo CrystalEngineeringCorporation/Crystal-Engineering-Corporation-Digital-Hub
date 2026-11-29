@@ -350,18 +350,22 @@ html[lang='th'] body {
 .hazard-tape__rail {
   display: flex;
   width: max-content;
-  animation: tape-roll 60s linear infinite;
+  animation: tape-roll 45s linear infinite;
 }
-.hazard-tape span {
+.hazard-tape__sign {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 38px;
+  margin-right: 18px;
   background: #111;
-  color: var(--hazard);
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: 13px;
-  line-height: 1;
-  padding: 5px 14px;
-  margin-right: 14px;
-  white-space: nowrap;
+  border: 2px solid #000;
+  box-shadow: inset 0 0 0 1px rgba(242, 194, 48, 0.35);
+}
+.hazard-tape__sign svg {
+  display: block;
+  filter: drop-shadow(0 1px 0 rgba(0, 0, 0, 0.6));
 }
 @keyframes tape-roll {
   to {
