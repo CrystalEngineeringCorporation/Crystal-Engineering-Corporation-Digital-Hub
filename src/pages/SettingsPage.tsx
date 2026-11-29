@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { LanguageSwitch } from '../components/LanguageSwitch';
 import { ThemeToggle } from '../components/site/ThemeToggle';
 import { useI18n } from '../i18n/useI18n';
+import { APP_VERSION } from '../config/version';
 import { useHub } from '../state/useHub';
 
 export function SettingsPage() {
@@ -119,7 +120,7 @@ export function SettingsPage() {
       </section>
 
       <p className="about">
-        Crystal Engineering Corporation · {t.settings.about} · <em>{t.brand.tagline}</em>
+        Crystal Engineering Corporation · {t.settings.about} · <span className="version-tag">{APP_VERSION}</span> · <em>{t.brand.tagline}</em>
       </p>
     </div>
   );
