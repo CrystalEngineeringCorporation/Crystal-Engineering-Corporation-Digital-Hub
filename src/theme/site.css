@@ -307,8 +307,9 @@ html[lang='th'] body {
   display: block;
   filter: drop-shadow(1.5px 1.5px 0 #000);
 }
-.site-scene__drum-decal {
+.mixer__decal {
   mix-blend-mode: multiply;
+  opacity: 0.85;
 }
 .mixer-spin__rays {
   transform-box: fill-box;

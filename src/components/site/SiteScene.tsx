@@ -63,10 +63,6 @@ export function SiteScene() {
           <stop offset="0" stopColor="#b3afa6" />
           <stop offset="1" stopColor="#848078" />
         </linearGradient>
-        <linearGradient id="ss-drum" x1="0" x2="1">
-          <stop offset="0" stopColor="#eeebe4" />
-          <stop offset="1" stopColor="#9b978e" />
-        </linearGradient>
         <linearGradient id="ss-glass" x1="0" x2="1">
           <stop offset="0" stopColor="#5d7f93" />
           <stop offset="1" stopColor="#2b4656" />
@@ -88,14 +84,42 @@ export function SiteScene() {
           <stop offset="0" stopColor="#ffd98a" stopOpacity=".55" />
           <stop offset="1" stopColor="#ffd98a" stopOpacity="0" />
         </linearGradient>
-        <linearGradient id="ss-drum-shade" x1="0" x2="0" y1="0" y2="1">
-          <stop offset="0" stopColor="#fff" stopOpacity=".35" />
-          <stop offset=".28" stopColor="#fff" stopOpacity="0" />
-          <stop offset=".7" stopColor="#000" stopOpacity=".05" />
-          <stop offset="1" stopColor="#000" stopOpacity=".35" />
+        <linearGradient id="mx-cab" x1="0" x2="0" y1="0" y2="1">
+          <stop offset="0" stopColor="#ff7a2e" />
+          <stop offset=".55" stopColor="#e2500a" />
+          <stop offset="1" stopColor="#a63a06" />
         </linearGradient>
-        <clipPath id="ss-dc">
-          <path d="M170 270 L292 242 L312 286 L306 334 L180 342 Z" />
+        <linearGradient id="mx-glass" x1="0" x2="1" y1="0" y2="1">
+          <stop offset="0" stopColor="#5d7f93" />
+          <stop offset="1" stopColor="#132733" />
+        </linearGradient>
+        <linearGradient id="mx-steel" x1="0" x2="0" y1="0" y2="1">
+          <stop offset="0" stopColor="#d9dadb" />
+          <stop offset=".5" stopColor="#8c9094" />
+          <stop offset="1" stopColor="#4a4d50" />
+        </linearGradient>
+        <radialGradient id="mx-rim" cx=".4" cy=".35" r=".7">
+          <stop offset="0" stopColor="#e6e7e8" />
+          <stop offset="1" stopColor="#7d8083" />
+        </radialGradient>
+        <linearGradient id="mx-drum" x1="0" x2="0" y1="0" y2="1">
+          <stop offset="0" stopColor="#f4f2ec" />
+          <stop offset=".55" stopColor="#d8d4cb" />
+          <stop offset="1" stopColor="#9b978e" />
+        </linearGradient>
+        <linearGradient id="mx-drum-shade" x1="0" x2="0" y1="0" y2="1">
+          <stop offset="0" stopColor="#fff" stopOpacity=".45" />
+          <stop offset=".22" stopColor="#fff" stopOpacity="0" />
+          <stop offset=".75" stopColor="#000" stopOpacity=".08" />
+          <stop offset="1" stopColor="#000" stopOpacity=".4" />
+        </linearGradient>
+        <pattern id="mx-bands" width="46" height="110" patternUnits="userSpaceOnUse" patternTransform="skewX(-38)">
+          <rect x="0" y="0" width="14" height="110" fill="#e2500a" opacity=".85" />
+          <rect x="14" y="0" width="2" height="110" fill="#8a2f05" opacity=".5" />
+          <animateTransform attributeName="patternTransform" type="translate" from="0 0" to="46 0" dur="2.6s" repeatCount="indefinite" additive="sum" />
+        </pattern>
+        <clipPath id="mx-drum-clip">
+          <path d="M142 300 C140 286 146 276 160 268 C190 250 232 238 268 236 C290 236 306 240 316 246 L318 268 C304 284 280 298 250 308 C214 318 176 320 156 316 C146 312 142 308 142 300 Z" />
         </clipPath>
       </defs>
 
@@ -244,31 +268,65 @@ export function SiteScene() {
         <path key={k} d={`M1096 ${374 - k * 3}L1200 ${366 - k * 3}`} stroke="#8a3b12" strokeWidth={2.2} />
       ))}
 
-      {/* Mixer truck with turning drum */}
-      <g>
-        <rect x="30" y="316" width="290" height="18" fill="#2a2b2c" />
-        <path className="site-scene__truck-roof" d="M30 250h104v66H30z" fill="#e2500a" />
-        <path d="M40 262h52v28H40z" fill="#1a2a33" />
-        <path d="M44 266h18v20H44z" fill="#3b5566" />
-        <text x="96" y="306" className="site-scene__stencil site-scene__stencil--cab">
+      {/* Ready-mix concrete truck (side view, cab-over, facing left) */}
+      <g className="mixer">
+        <ellipse cx="186" cy="378" rx="168" ry="6" fill="rgba(0,0,0,.35)" />
+        {/* chassis + fuel tank */}
+        <rect x="40" y="328" width="292" height="10" fill="#26272a" />
+        <rect x="150" y="316" width="30" height="13" rx="4" fill="url(#mx-steel)" stroke="#111" strokeWidth={1} />
+        {/* drum pedestals + water tank */}
+        <path d="M140 330 L150 292 H168 L176 330 Z" fill="#2f3134" stroke="#111" strokeWidth={1} />
+        <path d="M268 330 L276 282 H296 L304 330 Z" fill="#2f3134" stroke="#111" strokeWidth={1} />
+        <rect x="132" y="264" width="14" height="56" rx="6" fill="url(#mx-steel)" stroke="#111" strokeWidth={1} />
+        {/* drum: barrel with painted helical bands that travel as it turns */}
+        <path d="M142 300 C140 286 146 276 160 268 C190 250 232 238 268 236 C290 236 306 240 316 246 L318 268 C304 284 280 298 250 308 C214 318 176 320 156 316 C146 312 142 308 142 300 Z" fill="url(#mx-drum)" />
+        <g clipPath="url(#mx-drum-clip)">
+          <rect x="130" y="220" width="200" height="110" fill="url(#mx-bands)" />
+          <image className="mixer__decal" href={asset('brand/logo-line-white.png')} x="186" y="246" width="66" height="66" />
+          <path d="M142 300 C140 286 146 276 160 268 C190 250 232 238 268 236 C290 236 306 240 316 246 L318 268 C304 284 280 298 250 308 C214 318 176 320 156 316 C146 312 142 308 142 300 Z" fill="url(#mx-drum-shade)" />
+        </g>
+        <path d="M142 300 C140 286 146 276 160 268 C190 250 232 238 268 236 C290 236 306 240 316 246 L318 268 C304 284 280 298 250 308 C214 318 176 320 156 316 C146 312 142 308 142 300 Z" fill="none" stroke="#111" strokeWidth={2.2} />
+        <path d="M158 270 C152 284 152 302 158 316" fill="none" stroke="#111" strokeWidth={1.4} opacity=".7" />
+        <path d="M290 238 C296 254 298 274 292 292" fill="none" stroke="#111" strokeWidth={1.4} opacity=".7" />
+        {/* hopper, chute and ladder at the rear */}
+        <path d="M304 222 H330 L322 244 H310 Z" fill="url(#mx-steel)" stroke="#111" strokeWidth={1.2} />
+        <path d="M318 262 C330 268 340 278 346 292" fill="none" stroke="#111" strokeWidth={9} strokeLinecap="round" />
+        <path d="M318 262 C330 268 340 278 346 292" fill="none" stroke="#8c9094" strokeWidth={6} strokeLinecap="round" />
+        <path d="M322 250 V330 M330 250 V330" stroke="#3a3c3f" strokeWidth={1.6} />
+        {[258, 270, 282, 294, 306, 318].map((y) => (
+          <path key={y} d={`M322 ${y}h8`} stroke="#3a3c3f" strokeWidth={1.4} />
+        ))}
+        <rect x="330" y="318" width="5" height="7" fill="#c0392b" />
+        {/* cab (cab-over) */}
+        <path className="site-scene__truck-roof" d="M40 334 V278 L48 257 Q50 250 58 250 H128 V334 Z" fill="url(#mx-cab)" stroke="#111" strokeWidth={1.6} />
+        <path d="M44 276 L51 258 Q53 255 58 255 H66 V276 Z" fill="url(#mx-glass)" />
+        <rect x="72" y="256" width="34" height="22" rx="2" fill="url(#mx-glass)" />
+        <path d="M76 260 L88 272" stroke="rgba(255,255,255,.35)" strokeWidth={2} />
+        <path d="M70 254 V322 H114 V254" fill="none" stroke="rgba(0,0,0,.45)" strokeWidth={1} />
+        <rect x="100" y="286" width="8" height="2.4" rx="1" fill="#222" />
+        <path d="M41 282 H47 M41 287 H47 M41 292 H47 M41 297 H47" stroke="#111" strokeWidth={1.2} />
+        <rect x="39" y="302" width="6" height="7" rx="1" fill="#fff3c4" stroke="#111" strokeWidth={0.8} />
+        <rect x="34" y="322" width="22" height="8" fill="#2a2b2c" />
+        <path d="M48 262 H36" stroke="#111" strokeWidth={1.6} />
+        <rect x="31" y="257" width="5" height="13" rx="1" fill="#1a1a1a" />
+        <rect x="78" y="324" width="20" height="3" fill="#2a2b2c" />
+        <rect x="78" y="330" width="20" height="3" fill="#2a2b2c" />
+        <text x="92" y="304" className="site-scene__stencil site-scene__stencil--cab">
           CRYSTAL
         </text>
-        <path d="M170 270 L292 242 L312 286 L306 334 L180 342 Z" fill="url(#ss-drum)" stroke="#111" strokeWidth={3} />
-        <g clipPath="url(#ss-dc)">
-          <g className="site-scene__drum-decal">
-            <g className="site-scene__drum">
-              <circle cx="241" cy="292" r="40" fill="none" />
-              <image href={asset('brand/logo-line-white.png')} x="201" y="252" width="80" height="80" opacity=".85" />
-            </g>
-          </g>
-          {/* curved-drum shading over the decal so it reads as printed on the drum */}
-          <path d="M170 270 L292 242 L312 286 L306 334 L180 342 Z" fill="url(#ss-drum-shade)" />
-        </g>
-        <path d="M312 286l20-6v13z" fill="#111" />
-        {[72, 214, 280].map((x) => (
+        {/* mudguards */}
+        <path d="M54 340 Q56 328 70 328 H86 Q100 328 102 340" fill="none" stroke="#151515" strokeWidth={5} />
+        <path d="M208 340 Q210 328 224 328 H296 Q310 328 312 340" fill="none" stroke="#151515" strokeWidth={5} />
+        {/* wheels */}
+        {[78, 236, 284].map((x) => (
           <g key={x}>
-            <circle cx={x} cy={344} r={22} fill="#111" />
-            <circle cx={x} cy={344} r={9} fill="#777" />
+            <circle cx={x} cy={354} r={22} fill="#141414" />
+            <circle cx={x} cy={354} r={19} fill="none" stroke="#2a2a2a" strokeWidth={3} strokeDasharray="3 2.5" />
+            <circle cx={x} cy={354} r={11} fill="url(#mx-rim)" stroke="#111" strokeWidth={1} />
+            <circle cx={x} cy={354} r={3.5} fill="#55585c" />
+            {[0, 1, 2, 3, 4, 5].map((k) => (
+              <circle key={k} cx={x + Math.cos(k * 1.047) * 7} cy={354 + Math.sin(k * 1.047) * 7} r={1.1} fill="#2a2b2c" />
+            ))}
           </g>
         ))}
       </g>
