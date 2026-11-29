@@ -37,7 +37,7 @@ export function AppCard({ app, variant = 'full', meta }: Props) {
 
   if (variant === 'compact') {
     return (
-      <div className="app-tile">
+      <div className="app-tile" data-cat={app.category}>
         <button type="button" className="app-tile__main" onClick={() => launch(app)} aria-label={`${actionLabel}: ${name}`}>
           <AppIcon icon={app.icon} />
           <span className="app-tile__text">
@@ -51,7 +51,7 @@ export function AppCard({ app, variant = 'full', meta }: Props) {
   }
 
   return (
-    <article className="app-card">
+    <article className="app-card" data-cat={app.category}>
       <header className="app-card__head">
         <AppIcon icon={app.icon} size="lg" />
         {favButton}

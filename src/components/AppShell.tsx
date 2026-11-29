@@ -8,6 +8,8 @@ import { useHub } from '../state/useHub';
 import { LaunchDialog } from './LaunchDialog';
 import { Sidebar } from './Sidebar';
 import { Topbar } from './Topbar';
+import { HazardTape } from './site/HazardTape';
+import { SiteGround } from './site/SiteGround';
 
 export function AppShell() {
   const { pathname } = useLocation();
@@ -49,8 +51,10 @@ export function AppShell() {
       />
       <div className="shell__body">
         <Topbar meta={meta} onOpenMobileNav={() => setMobileOpen(true)} />
+        <HazardTape />
         <main className="main" id="main-content" tabIndex={-1}>
           <Outlet />
+          {!workspace && <SiteGround />}
         </main>
       </div>
       <LaunchDialog />

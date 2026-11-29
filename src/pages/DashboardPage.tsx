@@ -5,6 +5,7 @@ import { AppCard } from '../components/AppCard';
 import { DirectoryView, type CategoryFilter } from '../components/DirectoryView';
 import { EmptyState } from '../components/EmptyState';
 import { StatCard } from '../components/StatCard';
+import { SiteScene } from '../components/site/SiteScene';
 import { useI18n } from '../i18n/useI18n';
 import { asset } from '../lib/asset';
 import { isLaunchable } from '../lib/launcher';
@@ -29,11 +30,6 @@ export function DashboardPage() {
   return (
     <div className="page">
       <section className="hero" aria-labelledby="welcome-title">
-        <svg className="hero__rings" viewBox="0 0 400 400" aria-hidden="true">
-          <circle cx="200" cy="200" r="190" />
-          <circle cx="200" cy="200" r="180" />
-          <circle cx="200" cy="200" r="170" />
-        </svg>
         <div className="hero__content">
           <p className="hero__eyebrow">{t.brand.tagline}</p>
           <h2 id="welcome-title" className="hero__title">
@@ -52,6 +48,7 @@ export function DashboardPage() {
           </div>
         </div>
         <img className="hero__logo" src={asset('brand/logo-gold-on-navy.jpg')} alt="" />
+        <SiteScene />
       </section>
 
       <section className="stats" aria-label={t.dashboard.overview}>

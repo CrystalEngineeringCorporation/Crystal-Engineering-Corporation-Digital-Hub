@@ -1,0 +1,902 @@
+/* =========================================================
+   CRYSTAL · RAW SITE THEME
+   Loaded after index.css: same layout, menus and features — new skin.
+   IDEA   the hub is the construction site itself:
+          sidebar = rusty bolted steel plate · topbar = site hoarding + hazard tape
+          page = board-formed concrete wall · panels = plywood formwork
+          stats/app cards = materials (concrete, rebar, timber, cement, steel)
+          buttons = spray-stencil safety orange · badges = tape labels
+   TYPE   Kanit (Thai display) · Big Shoulders Stencil (numbers, stencil marks) · IBM Plex Sans Thai (body)
+   ========================================================= */
+:root {
+  /* keep token names so every existing rule inherits the new palette */
+  --navy-900: #0f0f0f;
+  --navy: #1a1a19;
+  --navy-700: #2a2a28;
+  --navy-600: #3b3a37;
+  --gold: #f2c230; /* hazard yellow */
+  --gold-600: #e2500a; /* spray-marking orange */
+  --gold-50: #f7e6c4;
+  --bg: #b9b5ac;
+  --surface: #dcd8cf;
+  --text: #171716;
+  --text-2: #45433f;
+  --text-3: #6d6a64;
+  --border: #171716;
+  --border-strong: #000;
+  --green: #1d6b3a;
+  --green-50: #cfe3c8;
+  --amber: #8a4a00;
+  --amber-50: #f6d98a;
+  --red: #a8261a;
+  --red-50: #f3c9c0;
+
+  --orange: #e2500a;
+  --hazard: #f2c230;
+  --steel: #151616;
+  --steel-2: #222324;
+  --rust: #8a3b12;
+  --ply: #dcc394;
+
+  --radius-sm: 0;
+  --radius: 0;
+  --radius-lg: 0;
+  --shadow-sm: 3px 3px 0 rgba(0, 0, 0, 0.35);
+  --shadow: 5px 5px 0 rgba(0, 0, 0, 0.45);
+  --shadow-lg: 10px 10px 0 rgba(0, 0, 0, 0.45);
+
+  --font-display: 'Kanit', 'IBM Plex Sans Thai', sans-serif;
+  --font-stencil: 'Big Shoulders Stencil', 'Big Shoulders Stencil Display', 'Kanit', sans-serif;
+
+  --noise: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .6 0'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)' opacity='.45'/%3E%3C/svg%3E");
+  --rust-tex: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='420'%3E%3Cfilter id='r'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012' numOctaves='5' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .55 0 0 0 0 .25 0 0 0 0 .09 3.2 0 0 0 -1.45'/%3E%3C/filter%3E%3Crect width='420' height='420' filter='url(%23r)' opacity='.55'/%3E%3C/svg%3E");
+  --hazard-stripe: repeating-linear-gradient(-45deg, var(--hazard) 0 14px, #111 14px 28px);
+  /* board-formed concrete: plank joints + tie holes */
+  --formwork: radial-gradient(circle, rgba(0, 0, 0, 0.42) 2.6px, rgba(255, 255, 255, 0.22) 3.6px, transparent 4.6px) 70px 34px / 260px 120px,
+    repeating-linear-gradient(180deg, transparent 0 59px, rgba(0, 0, 0, 0.12) 59px 60px),
+    repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.025) 0 7px, transparent 7px 19px);
+  --bolts: radial-gradient(circle at 10px 10px, #a39d93 0 1px, #4a4642 2px, #111 3.4px, rgba(120, 54, 18, 0.5) 4.4px, transparent 7px),
+    radial-gradient(circle at calc(100% - 10px) 10px, #a39d93 0 1px, #4a4642 2px, #111 3.4px, rgba(120, 54, 18, 0.5) 4.4px, transparent 7px),
+    radial-gradient(circle at 10px calc(100% - 10px), #a39d93 0 1px, #4a4642 2px, #111 3.4px, rgba(120, 54, 18, 0.5) 4.4px, transparent 7px),
+    radial-gradient(circle at calc(100% - 10px) calc(100% - 10px), #a39d93 0 1px, #4a4642 2px, #111 3.4px, rgba(120, 54, 18, 0.5) 4.4px, transparent 7px);
+
+  font-family: 'IBM Plex Sans Thai', 'Noto Sans Thai', system-ui, sans-serif;
+  font-size: 15px;
+}
+body,
+html[lang='th'] body {
+  font-family: 'IBM Plex Sans Thai', 'Noto Sans Thai', system-ui, sans-serif;
+  background: var(--bg);
+}
+:focus-visible {
+  outline: 3px solid var(--orange);
+  outline-offset: 2px;
+}
+
+/* ---------- Page = board-formed concrete wall ---------- */
+.main {
+  background: var(--formwork), var(--noise), var(--bg);
+}
+.page {
+  gap: 30px;
+}
+
+/* ---------- Sidebar = rusty bolted steel plate ---------- */
+.sidebar {
+  background: linear-gradient(rgba(21, 22, 22, 0.72), rgba(21, 22, 22, 0.72)), var(--rust-tex) 0 0 / 640px 640px, var(--noise), var(--steel);
+  box-shadow: inset -1px 0 0 #000, inset -14px 0 26px rgba(118, 52, 18, 0.3);
+  border-right: 4px solid #000;
+}
+.sidebar__brand {
+  margin: 12px;
+  padding: 18px 12px 14px;
+  background: var(--bolts), linear-gradient(180deg, #2b2c2d, #191a1a);
+  border: 2px solid #000;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 4px 0 rgba(0, 0, 0, 0.5);
+}
+.sidebar__logo {
+  border-radius: 50%;
+  box-shadow: 0 0 0 3px #000, 0 0 0 5px #3a3b3c;
+}
+.sidebar__brand-sub {
+  font-family: var(--font-stencil);
+  font-size: 15px;
+  letter-spacing: 0.18em;
+  color: var(--hazard);
+  font-weight: 900;
+}
+.nav-section__title {
+  font-family: var(--font-stencil);
+  font-size: 13px;
+  font-weight: 900;
+  letter-spacing: 0.16em;
+  color: #8d8a83;
+}
+html[lang='th'] .nav-section__title {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+.nav-link {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 15px;
+  color: #cfcbc3;
+  border-radius: 0;
+}
+.nav-link:hover {
+  background: rgba(242, 194, 48, 0.08);
+  color: #fff;
+}
+.nav-link.is-active {
+  background: linear-gradient(90deg, rgba(242, 194, 48, 0.2), rgba(242, 194, 48, 0.04));
+  color: #fff;
+  box-shadow: inset 0 -2px 0 rgba(0, 0, 0, 0.5);
+}
+.nav-link.is-active svg {
+  color: var(--hazard);
+}
+.nav-link.is-active::before {
+  left: -12px;
+  top: 0;
+  bottom: 0;
+  width: 8px;
+  border-radius: 0;
+  background: var(--hazard-stripe);
+}
+.nav-link__count {
+  border-radius: 0;
+  background: var(--orange);
+  color: #111;
+  font-family: var(--font-stencil);
+  font-size: 14px;
+  font-weight: 900;
+}
+.sidebar__footer {
+  border-top: 3px solid #000;
+  background: rgba(0, 0, 0, 0.25);
+}
+.sidebar.is-collapsed .sidebar__brand {
+  margin: 8px;
+  padding: 10px 4px;
+}
+
+/* ---------- Topbar = site hoarding panel ---------- */
+.topbar {
+  background: var(--noise), linear-gradient(180deg, #e6e2d9, #cfcac0);
+  border-bottom: 3px solid #000;
+  backdrop-filter: none;
+}
+.topbar__heading {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--text);
+  letter-spacing: 0;
+}
+.crumbs {
+  font-family: var(--font-display);
+}
+.icon-btn {
+  border-radius: 0;
+  color: var(--text);
+}
+.icon-btn:hover:not(:disabled),
+.icon-btn.is-pressed {
+  background: var(--hazard);
+  color: #111;
+}
+.profile-btn {
+  border-radius: 0;
+  border: 2px solid #000;
+  background: #f2efe8;
+}
+.profile-btn:hover,
+.profile-btn.is-pressed {
+  background: var(--hazard);
+}
+.avatar {
+  border-radius: 0;
+  background: var(--hazard);
+  color: #111;
+}
+
+/* hazard tape under the top bar */
+.hazard-tape {
+  flex-shrink: 0;
+  overflow: hidden;
+  background: var(--hazard-stripe);
+  border-bottom: 3px solid #000;
+  padding: 5px 0;
+  position: relative;
+  z-index: 20;
+}
+.hazard-tape__rail {
+  display: flex;
+  width: max-content;
+  animation: tape-roll 60s linear infinite;
+}
+.hazard-tape span {
+  background: #111;
+  color: var(--hazard);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 13px;
+  line-height: 1;
+  padding: 5px 14px;
+  margin-right: 14px;
+  white-space: nowrap;
+}
+@keyframes tape-roll {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* ---------- Search = steel-edged plate ---------- */
+.search__input {
+  border-radius: 0;
+  border: 2px solid #000;
+  background: #f2efe8;
+}
+.search__input:focus {
+  border-color: #000;
+  box-shadow: 4px 4px 0 var(--orange);
+  background: #fff;
+}
+.search__kbd {
+  border-radius: 0;
+  border: 1.5px solid #000;
+  background: var(--hazard);
+  color: #111;
+}
+.search__results,
+.popover {
+  border-radius: 0;
+  border: 3px solid #000;
+  background: #ece8df;
+  box-shadow: var(--shadow-lg);
+}
+.search__result {
+  border-radius: 0;
+}
+.search__result.is-active {
+  background: var(--hazard);
+}
+.lang-switch {
+  border-radius: 0;
+  border: 2px solid #000;
+  background: #f2efe8;
+}
+.lang-switch__btn {
+  border-radius: 0;
+  font-family: var(--font-stencil);
+  font-weight: 900;
+  font-size: 15px;
+}
+.lang-switch__btn.is-active {
+  background: #111;
+  color: var(--hazard);
+}
+
+/* ---------- Headings: stencil + spray ---------- */
+.section-title,
+.panel__title {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--text);
+  letter-spacing: 0;
+}
+.section-title svg,
+.panel__title svg {
+  color: #111;
+  background: var(--hazard);
+  padding: 4px;
+  width: 30px;
+  height: 30px;
+  border: 2px solid #000;
+}
+.section-head {
+  border-bottom: 3px solid #000;
+  padding-bottom: 10px;
+  position: relative;
+}
+.section-head::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -9px;
+  width: 120px;
+  height: 6px;
+  background: var(--hazard-stripe);
+}
+.section-sub,
+.page-intro {
+  color: var(--text-2);
+}
+.link,
+.link-btn {
+  font-family: var(--font-display);
+  font-weight: 600;
+  color: #111;
+  border-bottom: 2px solid var(--orange);
+}
+.link:hover {
+  color: var(--orange);
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+  border-radius: 0;
+  border: 2px solid #000;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 15px;
+  box-shadow: 3px 3px 0 #000;
+  transition: transform 0.12s, box-shadow 0.12s, background 0.12s;
+}
+.btn:hover:not(:disabled) {
+  transform: translate(-1px, -1px);
+  box-shadow: 5px 5px 0 #000;
+}
+.btn:active:not(:disabled) {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 #000;
+}
+.btn--primary {
+  background: #111;
+  color: var(--hazard);
+}
+.btn--primary:hover {
+  background: var(--orange);
+  color: #111;
+}
+.btn--ghost {
+  background: #efebe3;
+  border-color: #000;
+  color: #111;
+}
+.btn--gold {
+  background: var(--orange);
+  color: #111;
+}
+.btn--gold:hover {
+  background: var(--hazard);
+}
+.btn--on-dark {
+  background: #efebe3;
+  color: #111;
+  border-color: #000;
+}
+.btn--on-dark:hover {
+  background: var(--hazard);
+}
+
+/* ---------- Hero = concrete wall + live site ---------- */
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 20px 32px;
+  padding: 34px 40px 0;
+  background: var(--formwork), var(--noise), linear-gradient(180deg, #d9d5cc, #bfbab0 80%);
+  color: var(--text);
+  border: 3px solid #000;
+  box-shadow: var(--shadow);
+}
+.hero__eyebrow {
+  font-family: var(--font-stencil);
+  font-size: 22px;
+  font-weight: 900;
+  letter-spacing: 0.1em;
+  color: var(--orange);
+}
+html[lang='th'] .hero__eyebrow {
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+.hero__eyebrow::before {
+  width: 40px;
+  height: 10px;
+  background: var(--hazard-stripe);
+}
+.hero__title,
+html[lang='th'] .hero__title {
+  font-family: var(--font-display);
+  font-size: clamp(30px, 4vw, 52px);
+  line-height: 1.05;
+  font-weight: 800;
+  max-width: 18ch;
+  color: #111;
+  text-wrap: balance;
+}
+.hero__text {
+  color: var(--text-2);
+  font-size: 16.5px;
+}
+.hero__logo {
+  width: 140px;
+  border-radius: 50%;
+  box-shadow: 0 0 0 4px #000, 8px 8px 0 4px rgba(0, 0, 0, 0.35);
+}
+.site-scene {
+  grid-column: 1 / -1;
+  display: block;
+  width: calc(100% + 80px);
+  height: clamp(210px, 24vw, 320px);
+  margin: 0 -40px;
+}
+.site-scene__far {
+  opacity: 0.55;
+}
+.site-scene__drum {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: drum-spin 3.4s linear infinite;
+}
+@keyframes drum-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.site-scene__hook {
+  animation: hook-sway 5s ease-in-out infinite alternate;
+  transform-origin: 700px 84px;
+}
+@keyframes hook-sway {
+  from {
+    transform: rotate(-2deg);
+  }
+  to {
+    transform: rotate(2deg);
+  }
+}
+.site-scene__spray {
+  font-family: var(--font-stencil);
+  font-weight: 900;
+  font-size: 30px;
+  fill: var(--orange);
+  opacity: 0.85;
+}
+.site-scene__stencil {
+  font-family: var(--font-stencil);
+  font-weight: 900;
+  font-size: 22px;
+  fill: #111;
+}
+
+/* ---------- Stats = materials ---------- */
+.stat {
+  position: relative;
+  overflow: hidden;
+  border: 3px solid #000;
+  box-shadow: var(--shadow);
+  color: #f3f0e9;
+  isolation: isolate;
+}
+.stat::after {
+  position: absolute;
+  right: 12px;
+  bottom: 8px;
+  z-index: -1;
+  font-family: var(--font-display);
+  font-size: 34px;
+  font-weight: 800;
+  line-height: 1;
+  opacity: 0.22;
+}
+.stat__label {
+  color: inherit;
+  font-family: var(--font-display);
+  font-weight: 600;
+}
+.stat__hint {
+  color: inherit;
+  opacity: 0.82;
+}
+.stat__value {
+  font-family: var(--font-stencil);
+  font-size: 46px;
+  font-weight: 900;
+  color: var(--hazard);
+  letter-spacing: 0.02em;
+  text-shadow: 2px 2px 0 #000;
+}
+.stat__icon {
+  border-radius: 0;
+  background: #111;
+  color: var(--hazard);
+  border: 2px solid #000;
+}
+.stat__tag {
+  border-radius: 0;
+  border: 1.5px solid #000;
+}
+.stat__tag--idle {
+  background: #efebe3;
+  color: #111;
+}
+.stat__tag--live {
+  background: var(--hazard);
+  color: #111;
+}
+/* 1 concrete · 2 rebar steel · 3 timber · 4 cement bags */
+.stat:nth-child(1) {
+  background: radial-gradient(circle, rgba(0, 0, 0, 0.5) 3px, transparent 4px) 22px 22px / 90px 70px, var(--noise), linear-gradient(160deg, #8f8b83, #5f5c56);
+}
+.stat:nth-child(1)::after {
+  content: 'คอนกรีต';
+}
+.stat:nth-child(2) {
+  background: repeating-linear-gradient(0deg, transparent 0 22px, #3a1a0a 22px 25px, #9b4a1e 25px 32px, #5a2a10 32px 35px, transparent 35px 46px),
+    repeating-linear-gradient(-60deg, rgba(0, 0, 0, 0.35) 0 2px, transparent 2px 9px), var(--noise), #2a2725;
+}
+.stat:nth-child(2)::after {
+  content: 'เหล็ก';
+}
+.stat:nth-child(3) {
+  background: linear-gradient(rgba(40, 20, 0, 0.35), rgba(40, 20, 0, 0.35)), repeating-radial-gradient(ellipse at 20% 130%, #b8854b 0 6px, #9a6a36 7px 9px, #c79458 10px 15px);
+}
+.stat:nth-child(3)::after {
+  content: 'ไม้';
+}
+.stat:nth-child(4) {
+  background: radial-gradient(circle, #8e6a3a 1px, transparent 1.6px) 0 0 / 7px 7px, linear-gradient(170deg, #9f7a45, #6f5228);
+}
+.stat:nth-child(4)::after {
+  content: 'ทราย';
+}
+
+/* ---------- Panels = plywood formwork ---------- */
+.panel,
+.list-panel,
+.callout {
+  position: relative;
+  border: 3px solid #000;
+  border-radius: 0;
+  background: var(--bolts), var(--noise),
+    repeating-linear-gradient(176deg, rgba(120, 80, 30, 0.08) 0 3px, transparent 3px 11px),
+    linear-gradient(90deg, #e4cfa4, #dcc394 40%, #e6d3ab);
+  box-shadow: var(--shadow);
+}
+.panel__head {
+  border-bottom: 2px dashed rgba(0, 0, 0, 0.45);
+  padding-bottom: 10px;
+}
+
+/* ---------- Compact tiles ---------- */
+.app-tile__main {
+  border-radius: 0;
+  border: 2px solid #000;
+  background: #efebe3;
+  box-shadow: 3px 3px 0 #000;
+}
+.app-tile__main:hover {
+  border-color: #000;
+  box-shadow: 5px 5px 0 var(--orange);
+  transform: translate(-2px, -2px);
+}
+.app-tile__name {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 15px;
+}
+.app-tile__arrow {
+  color: var(--orange);
+}
+.app-icon {
+  border-radius: 0;
+  border: 2px solid #000;
+}
+.app-icon--navy {
+  background: #111;
+  color: var(--hazard);
+}
+.app-icon--gold {
+  background: var(--hazard);
+  color: #111;
+}
+.app-icon--muted {
+  background: #cfcbc3;
+  color: #111;
+}
+
+/* ---------- App cards = material panels by category ---------- */
+.app-card {
+  position: relative;
+  border: 3px solid #000;
+  border-radius: 0;
+  box-shadow: var(--shadow);
+  padding-top: 26px;
+  background: var(--noise), #e8e4db;
+  overflow: hidden;
+}
+.app-card::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 12px;
+  border-bottom: 2px solid #000;
+}
+.app-card::after {
+  position: absolute;
+  top: 16px;
+  right: 54px;
+  font-family: var(--font-stencil);
+  font-size: 13px;
+  font-weight: 900;
+  letter-spacing: 0.12em;
+  color: rgba(0, 0, 0, 0.35);
+}
+.app-card:hover {
+  border-color: #000;
+  transform: translate(-3px, -3px);
+  box-shadow: 8px 8px 0 #000;
+}
+/* engineering = concrete with tie holes, rebar header */
+.app-card[data-cat='engineering'] {
+  background: radial-gradient(circle, rgba(0, 0, 0, 0.32) 2.4px, rgba(255, 255, 255, 0.35) 3.2px, transparent 4px) 30px 60px / 160px 110px, var(--noise), #d4d0c7;
+}
+.app-card[data-cat='engineering']::before {
+  background: repeating-linear-gradient(90deg, #5a2a10 0 3px, #9b4a1e 3px 9px, #3a1a0a 9px 12px);
+}
+.app-card[data-cat='engineering']::after {
+  content: 'CONCRETE';
+}
+/* business = plywood */
+.app-card[data-cat='business'] {
+  background: var(--noise), repeating-linear-gradient(176deg, rgba(120, 80, 30, 0.1) 0 3px, transparent 3px 11px), linear-gradient(90deg, #e8d6b2, #dcc394);
+}
+.app-card[data-cat='business']::before {
+  background: repeating-linear-gradient(90deg, #b8854b 0 40px, #9a6a36 40px 42px);
+}
+.app-card[data-cat='business']::after {
+  content: 'TIMBER';
+}
+/* ai & digital = steel plate */
+.app-card[data-cat='ai'] {
+  background: var(--bolts), linear-gradient(rgba(30, 31, 32, 0.6), rgba(30, 31, 32, 0.6)), var(--rust-tex) 0 0 / 520px 520px, var(--noise), linear-gradient(160deg, #3a3c3e, #1e1f20);
+  color: #eeebe4;
+}
+.app-card[data-cat='ai']::before {
+  background: var(--hazard-stripe);
+}
+.app-card[data-cat='ai']::after {
+  content: 'STEEL';
+  color: rgba(255, 255, 255, 0.35);
+}
+.app-card[data-cat='ai'] .app-card__title {
+  color: var(--hazard);
+}
+.app-card[data-cat='ai'] .app-card__desc {
+  color: #c9c5bd;
+}
+.app-card[data-cat='ai'] .fav-btn {
+  color: #a9a59d;
+}
+.app-card__title,
+html[lang='th'] .app-card__title {
+  font-family: var(--font-display);
+  font-size: 19px;
+  font-weight: 700;
+  color: #111;
+}
+.app-card__desc {
+  color: var(--text-2);
+  font-size: 14px;
+}
+.app-card__meta {
+  border-top: 2px dashed rgba(0, 0, 0, 0.35);
+}
+.app-card[data-cat='ai'] .app-card__meta {
+  border-top-color: rgba(255, 255, 255, 0.25);
+}
+.fav-btn.is-active {
+  color: var(--orange);
+}
+.fav-btn:hover:not(:disabled) {
+  background: var(--hazard);
+  color: #111;
+}
+
+/* ---------- Chips, filters & tape-label badges ---------- */
+.chip {
+  border-radius: 0;
+  background: #111;
+  color: #efebe3;
+  font-family: var(--font-display);
+  font-weight: 500;
+}
+.filter-chip {
+  border-radius: 0;
+  border: 2px solid #000;
+  background: #efebe3;
+  font-family: var(--font-display);
+  font-weight: 500;
+}
+.filter-chip:hover {
+  background: var(--hazard);
+}
+.filter-chip.is-active {
+  background: #111;
+  color: var(--hazard);
+  border-color: #000;
+}
+.filter-chip__count {
+  border-radius: 0;
+}
+.badge {
+  border-radius: 0;
+  border: 1.5px solid #000;
+  font-family: var(--font-display);
+  font-weight: 600;
+  transform: rotate(-1.5deg);
+}
+.badge--ready {
+  background: #3bbf5e;
+  color: #062b12;
+}
+.badge--not-configured {
+  background: linear-gradient(90deg, transparent 0 10px, var(--hazard) 10px), repeating-linear-gradient(-45deg, var(--hazard) 0 4px, #111 4px 8px);
+  color: #111;
+  padding-left: 16px;
+}
+.badge--not-configured .badge__dot {
+  display: none;
+}
+.badge--coming-soon,
+.badge--maintenance {
+  background: var(--orange);
+  color: #111;
+}
+.badge__dot {
+  border-radius: 0;
+}
+
+/* ---------- Inputs & forms ---------- */
+.input {
+  border-radius: 0;
+  border: 2px solid #000;
+  background: #f2efe8;
+}
+.input:focus {
+  border-color: #000;
+  box-shadow: 4px 4px 0 var(--orange);
+}
+.field__label {
+  font-family: var(--font-display);
+  font-weight: 600;
+}
+
+/* ---------- Empty state = chalk-lined slab ---------- */
+.empty {
+  border: 3px dashed #000;
+  border-radius: 0;
+  background: rgba(255, 255, 255, 0.35);
+}
+.empty__icon {
+  border-radius: 0;
+  background: var(--hazard);
+  color: #111;
+  border: 2px solid #000;
+}
+.empty__title {
+  font-family: var(--font-display);
+  font-weight: 700;
+}
+
+/* ---------- Lists ---------- */
+.list-row + .list-row {
+  border-top: 2px dashed rgba(0, 0, 0, 0.3);
+}
+.list-row__name,
+.settings-list__name {
+  font-family: var(--font-display);
+  font-weight: 600;
+}
+
+/* ---------- Dialog = site signboard ---------- */
+.dialog {
+  border-radius: 0;
+  border: 4px solid #000;
+  background: #ece8df;
+  box-shadow: 14px 14px 0 rgba(0, 0, 0, 0.55);
+}
+.dialog__inner {
+  border-top: 14px solid transparent;
+  border-image: repeating-linear-gradient(-45deg, #f2c230 0 14px, #111 14px 28px) 14;
+}
+.dialog::backdrop {
+  background: rgba(20, 20, 20, 0.6);
+}
+.dialog__title {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 24px;
+}
+.dialog__eyebrow {
+  color: var(--orange);
+  font-family: var(--font-display);
+}
+.dialog__code {
+  border-radius: 0;
+  background: #111;
+  color: var(--hazard);
+}
+
+/* ---------- Workspace bar ---------- */
+.workspace__bar {
+  background: var(--steel);
+  color: #efebe3;
+  border-bottom: 3px solid #000;
+}
+.workspace__name {
+  color: var(--hazard);
+  font-family: var(--font-display);
+}
+
+/* ---------- Toast = hazard tape ---------- */
+.toast {
+  border-radius: 0;
+  border: 3px solid #000;
+  background: #111;
+  color: var(--hazard);
+  font-family: var(--font-display);
+  box-shadow: 0 6px 0 0 var(--hazard), 0 6px 0 3px #000;
+}
+.skip-link {
+  border-radius: 0;
+  background: var(--hazard);
+  color: #111;
+}
+
+/* ---------- Site ground at the foot of each page ---------- */
+.site-ground {
+  margin-top: 8px;
+  height: 70px;
+  overflow: hidden;
+}
+.site-ground svg {
+  display: block;
+  width: 100%;
+  height: 70px;
+}
+
+/* ---------- Narrow screens ---------- */
+@media (max-width: 900px) {
+  .scrim {
+    background: rgba(10, 10, 10, 0.55);
+  }
+}
+@media (max-width: 720px) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 24px 20px 0;
+  }
+  .site-scene {
+    width: calc(100% + 40px);
+    margin: 0 -20px;
+    height: 190px;
+  }
+  .stat__value {
+    font-size: 36px;
+  }
+  .stat::after {
+    font-size: 24px;
+  }
+  .topbar__heading {
+    font-size: 19px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .site-scene__drum,
+  .site-scene__hook,
+  .hazard-tape__rail {
+    animation: none;
+  }
+}
