@@ -239,10 +239,10 @@ export function SiteScene() {
       {/* Mixer truck with turning drum */}
       <g>
         <rect x="30" y="316" width="290" height="18" fill="#2a2b2c" />
-        <path d="M30 250h104v66H30z" fill="#e2500a" />
+        <path className="site-scene__truck-roof" d="M30 250h104v66H30z" fill="#e2500a" />
         <path d="M40 262h52v28H40z" fill="#1a2a33" />
         <path d="M44 266h18v20H44z" fill="#3b5566" />
-        <text x="40" y="244" className="site-scene__stencil">
+        <text x="96" y="306" className="site-scene__stencil site-scene__stencil--cab">
           CRYSTAL
         </text>
         <path d="M170 270 L292 242 L312 286 L306 334 L180 342 Z" fill="url(#ss-drum)" stroke="#111" strokeWidth={3} />

@@ -9,7 +9,7 @@ import { SiteScene } from '../components/site/SiteScene';
 import { DraftingBoard } from '../components/site/DraftingBoard';
 import { HouseSketch, PlanSketch } from '../components/site/SketchBackdrop';
 import { Spall } from '../components/site/damage';
-import { PourBand } from '../components/site/PourBand';
+import { PourColumn } from '../components/site/PourColumn';
 import { useI18n } from '../i18n/useI18n';
 import { asset } from '../lib/asset';
 import { isLaunchable } from '../lib/launcher';
@@ -34,6 +34,7 @@ export function DashboardPage() {
   return (
     <div className="page">
       <section className="hero" aria-labelledby="welcome-title">
+        <PourColumn />
         <div className="hero__sketch" aria-hidden="true">
           <PlanSketch />
           <HouseSketch />
@@ -52,7 +53,6 @@ export function DashboardPage() {
             </Link>
             <Spall seed={3} w={240} h={180} className="hero__spall" />
           </div>
-          <PourBand />
         </div>
         <img className="hero__logo" src={asset('brand/logo-gold-on-navy.jpg')} alt="" />
         <SiteScene />
