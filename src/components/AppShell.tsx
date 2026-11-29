@@ -12,6 +12,7 @@ import { HazardTape } from './site/HazardTape';
 import { SiteGround } from './site/SiteGround';
 import { PageDamage } from './site/damage';
 import { SketchBackdrop } from './site/SketchBackdrop';
+import { SiteBuddy } from './site/SiteBuddy';
 
 export function AppShell() {
   const { pathname } = useLocation();
@@ -67,6 +68,7 @@ export function AppShell() {
           )}
         </main>
       </div>
+      {!workspace && <SiteBuddy />}
       <LaunchDialog />
       <div className="toast-region" role="status" aria-live="polite">
         {toast && (
