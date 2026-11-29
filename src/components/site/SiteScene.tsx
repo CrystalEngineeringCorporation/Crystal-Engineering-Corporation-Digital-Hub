@@ -5,6 +5,8 @@
  * a concrete frame with rebar starters on steel scaffolding, a tower crane, a renovation
  * house on bamboo scaffolding, timber and rebar stacks, plus an engineer, a worker and an owner.
  */
+import { asset } from '../../lib/asset';
+
 const rnd = (seed: number) => {
   let s = seed;
   return () => (s = (s * 16807) % 2147483647) / 2147483647;
@@ -248,9 +250,8 @@ export function SiteScene() {
         <path d="M170 270 L292 242 L312 286 L306 334 L180 342 Z" fill="url(#ss-drum)" stroke="#111" strokeWidth={3} />
         <g clipPath="url(#ss-dc)">
           <g className="site-scene__drum">
-            {Array.from({ length: 8 }, (_, k) => (
-              <path key={k} d={`M240 292 L${240 + Math.cos(k * 0.785) * 120} ${292 + Math.sin(k * 0.785) * 120}`} stroke="#e2500a" strokeWidth={11} />
-            ))}
+            <circle cx="241" cy="292" r="47" fill="#fff" stroke="#122f41" strokeWidth={1.5} />
+            <image href={asset('brand/logo-line-white.png')} x="194" y="245" width="94" height="94" />
           </g>
         </g>
         <path d="M312 286l20-6v13z" fill="#111" />

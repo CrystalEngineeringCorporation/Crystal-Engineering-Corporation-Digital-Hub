@@ -12,7 +12,7 @@ function initialMode(): Mode {
 }
 
 /** Day / night switch: sets <html data-mode> and remembers the choice in this browser. */
-export function ThemeToggle() {
+export function ThemeToggle({ full = false }: { full?: boolean }) {
   const { t } = useI18n();
   const [mode, setMode] = useState<Mode>(initialMode);
 
@@ -23,6 +23,23 @@ export function ThemeToggle() {
 
   const next: Mode = mode === 'night' ? 'day' : 'night';
   const label = next === 'night' ? t.topbar.nightMode : t.topbar.dayMode;
+  const choose = (m: Mode) => {
+    writeJSON(STORAGE_KEYS.theme, m);
+    setMode(m);
+  };
+
+  if (full) {
+    return (
+      <div className="lang-switch lang-switch--full mode-switch" role="group" aria-label={`${t.topbar.dayMode} / ${t.topbar.nightMode}`}>
+        {(['day', 'night'] as const).map((m) => (
+          <button key={m} type="button" className={`lang-switch__btn${mode === m ? ' is-active' : ''}`} aria-pressed={mode === m} onClick={() => choose(m)}>
+            {m === 'day' ? <Sun size={15} aria-hidden="true" /> : <Moon size={15} aria-hidden="true" />}
+            {m === 'day' ? t.topbar.dayMode : t.topbar.nightMode}
+          </button>
+        ))}
+      </div>
+    );
+  }
 
   return (
     <button
@@ -30,10 +47,7 @@ export function ThemeToggle() {
       className={`mode-toggle mode-toggle--${mode}`}
       aria-label={label}
       title={label}
-      onClick={() => {
-        writeJSON(STORAGE_KEYS.theme, next);
-        setMode(next);
-      }}
+      onClick={() => choose(next)}
     >
       <span className="mode-toggle__track" aria-hidden="true">
         <span className="mode-toggle__knob">{mode === 'night' ? <Moon size={14} strokeWidth={2.2} /> : <Sun size={14} strokeWidth={2.2} />}</span>

@@ -297,6 +297,29 @@ html[lang='th'] body {
   color: #111;
 }
 
+/* spinning mixer drum in the top bar */
+.mixer-spin {
+  display: inline-grid;
+  place-items: center;
+  padding: 0 4px;
+}
+.mixer-spin svg {
+  display: block;
+  filter: drop-shadow(2px 2px 0 #000);
+}
+.mixer-spin__rays {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: drum-spin 3.4s linear infinite;
+}
+.mode-switch .lang-switch__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 14px;
+}
 /* day / night switch: a little steel toggle with a stencil sun / moon */
 .mode-toggle {
   display: inline-grid;
@@ -2012,6 +2035,7 @@ html[lang='th'] .app-card__title {
     opacity: 0;
   }
   .site-scene__drum,
+  .mixer-spin__rays,
   .site-scene__hook,
   .hazard-tape__rail,
   .pour__drip,

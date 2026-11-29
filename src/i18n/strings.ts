@@ -169,6 +169,8 @@ const en = {
     manageApps: 'Manage applications',
     languageTitle: 'Language',
     languageText: 'Choose the display language for the hub. Your choice is saved in this browser.',
+    themeTitle: 'Day / night mode',
+    themeText: 'Day shows the site in daylight; night shows it under floodlights. Your choice is saved in this browser.',
     dataTitle: 'Data on this device',
     dataText:
       'Preferences are stored in this browser’s local storage only. No passwords or credentials are stored by the hub.',
@@ -416,6 +418,8 @@ const th: Dict = {
     manageApps: 'จัดการแอปพลิเคชัน',
     languageTitle: 'ภาษา',
     languageText: 'เลือกภาษาที่ใช้แสดงผล การเลือกของคุณจะบันทึกไว้ในเบราว์เซอร์นี้',
+    themeTitle: 'โหมดกลางวัน / กลางคืน',
+    themeText: 'กลางวันเป็นไซต์งานใต้แสงแดด กลางคืนเป็นไซต์งานใต้ไฟสปอตไลต์ การเลือกของคุณจะบันทึกไว้ในเบราว์เซอร์นี้',
     dataTitle: 'ข้อมูลบนอุปกรณ์นี้',
     dataText: 'การตั้งค่าจะเก็บไว้ใน Local Storage ของเบราว์เซอร์นี้เท่านั้น ระบบไม่มีการเก็บรหัสผ่านหรือข้อมูลรับรองใด ๆ',
     favCount: (n: number) => `แอปพลิเคชันโปรด ${n} รายการ`,

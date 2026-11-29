@@ -5,8 +5,7 @@ import type { RouteMeta } from '../config/navigation';
 import { useI18n } from '../i18n/useI18n';
 import { useDismiss } from '../lib/useDismiss';
 import { GlobalSearch } from './GlobalSearch';
-import { LanguageSwitch } from './LanguageSwitch';
-import { ThemeToggle } from './site/ThemeToggle';
+import { MixerSpinner } from './site/MixerSpinner';
 
 interface Props {
   meta: RouteMeta;
@@ -52,8 +51,7 @@ export function Topbar({ meta, onOpenMobileNav }: Props) {
       <GlobalSearch />
 
       <div className="topbar__actions" ref={actionsRef}>
-        <LanguageSwitch />
-        <ThemeToggle />
+        <MixerSpinner />
 
         <div className="menu-anchor">
           <button

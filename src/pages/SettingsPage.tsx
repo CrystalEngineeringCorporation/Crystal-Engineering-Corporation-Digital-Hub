@@ -1,6 +1,7 @@
-import { ArrowRight, Clock, Database, Languages, LayoutGrid, RotateCcw, ShieldAlert, Star } from 'lucide-react';
+import { ArrowRight, Clock, Database, Languages, LayoutGrid, RotateCcw, ShieldAlert, Star, SunMoon } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { LanguageSwitch } from '../components/LanguageSwitch';
+import { ThemeToggle } from '../components/site/ThemeToggle';
 import { useI18n } from '../i18n/useI18n';
 import { useHub } from '../state/useHub';
 
@@ -18,6 +19,16 @@ export function SettingsPage() {
         </div>
         <p className="panel__text">{t.settings.languageText}</p>
         <LanguageSwitch full />
+      </section>
+
+      <section className="panel">
+        <div className="panel__head">
+          <h2 className="panel__title">
+            <SunMoon size={18} aria-hidden="true" /> {t.settings.themeTitle}
+          </h2>
+        </div>
+        <p className="panel__text">{t.settings.themeText}</p>
+        <ThemeToggle full />
       </section>
 
       <section className="panel">
