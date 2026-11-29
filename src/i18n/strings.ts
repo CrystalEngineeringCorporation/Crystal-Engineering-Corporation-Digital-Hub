@@ -62,6 +62,8 @@ const en = {
     notSignedIn: 'Not signed in',
     myFavorites: 'My favorites',
     ssoNote: 'Company sign-in (SSO) is not connected yet. Preferences are saved in this browser only.',
+    dayMode: 'Day mode',
+    nightMode: 'Night mode',
   },
   search: {
     placeholder: 'Search applications…',
@@ -308,6 +310,8 @@ const th: Dict = {
     notSignedIn: 'ยังไม่ได้เข้าสู่ระบบ',
     myFavorites: 'รายการโปรดของฉัน',
     ssoNote: 'ยังไม่ได้เชื่อมต่อระบบเข้าสู่ระบบของบริษัท (SSO) การตั้งค่าต่าง ๆ จะบันทึกไว้ในเบราว์เซอร์นี้เท่านั้น',
+    dayMode: 'โหมดกลางวัน',
+    nightMode: 'โหมดกลางคืน',
   },
   search: {
     placeholder: 'ค้นหาแอปพลิเคชัน…',

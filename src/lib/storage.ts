@@ -11,6 +11,7 @@ export const STORAGE_KEYS = {
   catalog: 'catalog-overrides',
   sidebarCollapsed: 'sidebar-collapsed',
   language: 'language',
+  theme: 'theme',
 } as const;
 
 export function readJSON<T>(key: string, fallback: T): T {

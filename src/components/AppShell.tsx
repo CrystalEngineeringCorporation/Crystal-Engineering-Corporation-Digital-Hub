@@ -10,6 +10,7 @@ import { Sidebar } from './Sidebar';
 import { Topbar } from './Topbar';
 import { HazardTape } from './site/HazardTape';
 import { SiteGround } from './site/SiteGround';
+import { PageDamage } from './site/damage';
 
 export function AppShell() {
   const { pathname } = useLocation();
@@ -53,8 +54,15 @@ export function AppShell() {
         <Topbar meta={meta} onOpenMobileNav={() => setMobileOpen(true)} />
         <HazardTape />
         <main className="main" id="main-content" tabIndex={-1}>
-          <Outlet />
-          {!workspace && <SiteGround />}
+          {workspace ? (
+            <Outlet />
+          ) : (
+            <div className="main__inner">
+              <PageDamage />
+              <Outlet />
+              <SiteGround />
+            </div>
+          )}
         </main>
       </div>
       <LaunchDialog />

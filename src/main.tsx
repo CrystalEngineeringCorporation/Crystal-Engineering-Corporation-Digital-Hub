@@ -5,6 +5,9 @@ import App from './App';
 import { ROUTER_BASENAME } from './lib/asset';
 import './index.css';
 import './theme/site.css';
+import { installCrackTextures } from './components/site/cracks';
+
+installCrackTextures();
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

@@ -15,6 +15,16 @@
     <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Stencil:wght@800;900&display=swap" rel="stylesheet" />
     <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Stencil+Display:wght@800;900&display=swap" rel="stylesheet" />
     <title>Crystal Engineering Corporation · Digital Hub</title>
+    <script>
+      // apply day/night before first paint (same key as src/lib/storage.ts)
+      try {
+        var m = JSON.parse(localStorage.getItem('cec-hub:theme') || 'null');
+        if (m !== 'day' && m !== 'night') m = matchMedia('(prefers-color-scheme: dark)').matches ? 'night' : 'day';
+        document.documentElement.dataset.mode = m;
+      } catch (e) {
+        document.documentElement.dataset.mode = 'day';
+      }
+    </script>
   </head>
   <body>
     <div id="root"></div>

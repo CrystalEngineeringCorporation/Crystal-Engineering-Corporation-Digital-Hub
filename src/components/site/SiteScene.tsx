@@ -69,6 +69,15 @@ export function SiteScene() {
           <stop offset="0" stopColor="#5d7f93" />
           <stop offset="1" stopColor="#2b4656" />
         </linearGradient>
+        <linearGradient id="ss-pour" x1="0" x2="1">
+          <stop offset="0" stopColor="#d8d4cb" />
+          <stop offset=".35" stopColor="#b6b1a7" />
+          <stop offset="1" stopColor="#7d7970" />
+        </linearGradient>
+        <linearGradient id="ss-beam" x1="0" x2="0" y1="0" y2="1">
+          <stop offset="0" stopColor="#ffd98a" stopOpacity=".55" />
+          <stop offset="1" stopColor="#ffd98a" stopOpacity="0" />
+        </linearGradient>
         <clipPath id="ss-dc">
           <path d="M170 270 L292 242 L312 286 L306 334 L180 342 Z" />
         </clipPath>
@@ -94,6 +103,16 @@ export function SiteScene() {
           <path key={i} d={`M940 ${116 + i * 22}l70 -4`} stroke="#9fb8c6" strokeWidth={1} opacity=".6" />
         ))}
         <path d="M1010 78v294h18V96z" fill="#2b4656" opacity=".7" />
+      </g>
+      <g className="night-only site-scene__lights">
+        {Array.from({ length: 40 }, (_, i) => {
+          const col = i % 3;
+          const row = Math.floor(i / 3);
+          return (i * 7) % 5 === 0 ? null : <rect key={i} x={390 + col * 32} y={164 + row * 22} width={18} height={7} fill="#ffc86b" />;
+        })}
+        {Array.from({ length: 12 }, (_, i) => (i % 4 === 1 ? null : <path key={`g${i}`} d={`M944 ${108 + i * 22}h62`} stroke="#ffd58a" strokeWidth={5} opacity={0.85} />))}
+        <rect x="166" y="288" width="88" height="22" fill="#ffd58a" opacity=".8" />
+        <rect x="166" y="328" width="32" height="40" fill="#ffc86b" opacity=".75" />
       </g>
 
       {/* Tower crane */}
@@ -148,10 +167,14 @@ export function SiteScene() {
         <text x="664" y="226" className="site-scene__spray">
           FL.3 +9.60
         </text>
+        <g className="site-scene__tag">
+          <text x="672" y="300" transform="rotate(-6 672 300)">CEC</text>
+          <path d="M684 300v14M706 298v20M728 296v10" />
+        </g>
       </g>
 
       {/* Renovation house on bamboo scaffolding */}
-      <g>
+      <g transform="translate(30 0)">
         <path d="M940 376V300l66-42 66 42v76z" fill="#c9c3b6" stroke={ink} strokeWidth={2} />
         <path d="M960 316l12 16-8 12M1040 306l-6 14" stroke={ink} strokeWidth={1.6} strokeDasharray="4 3" fill="none" />
         <rect x="992" y="330" width="28" height="46" fill="#6e4a22" />
@@ -164,6 +187,37 @@ export function SiteScene() {
         {[928, 956, 1060, 1086].flatMap((x) =>
           [262, 298, 334].map((y) => <path key={`${x}-${y}`} d={`M${x - 5} ${y - 4}l10 8M${x + 5} ${y - 4}l-10 8`} stroke="#3a2a12" strokeWidth={1.6} />),
         )}
+      </g>
+
+      {/* Concrete waterfall: fresh concrete spilling off the top slab in two tiers */}
+      <g className="pour">
+        <path d="M874 170h64c6 22 6 46 2 68h-68c-3-22-3-46 2-68z" fill="url(#ss-pour)" />
+        <path d="M866 236h82c12 46 18 94 20 142h-122c2-48 8-96 20-142z" fill="url(#ss-pour)" />
+        {Array.from({ length: 9 }, (_, k) => (
+          <path key={k} className={`pour__flow pour__flow--${k % 3}`} d={`M${878 + k * 7} 170 C${876 + k * 7} 230 ${866 + k * 9} 300 ${852 + k * 14} 378`} />
+        ))}
+        <path className="pour__gloss" d="M884 172 C882 230 872 300 860 376" />
+        <path className="pour__gloss" d="M922 172 C922 236 930 310 940 376" style={{ animationDelay: '-.3s' }} />
+        <path d="M836 174 C850 160 924 156 940 172 C930 178 900 180 874 178Z" fill="#d8d4cb" />
+        <path d="M846 172 C868 164 910 162 932 170" stroke="#f2efe8" strokeWidth={1.4} fill="none" />
+        <ellipse cx="907" cy="238" rx="44" ry="7" fill="#bdb8ae" className="pour__lip" />
+        <ellipse cx="907" cy="382" rx="96" ry="11" fill="#a39e95" />
+        <ellipse className="pour__ripple" cx="907" cy="382" rx="56" ry="6" />
+        <ellipse className="pour__ripple pour__ripple--2" cx="907" cy="382" rx="56" ry="6" />
+        {[0, 1, 2, 3].map((k) => (
+          <circle key={k} className={`pour__drop pour__drop--${k}`} cx={870 + k * 25} cy={374} r={3.5 + (k % 2)} fill="#c4bfb5" />
+        ))}
+        {[0, 1, 2].map((k) => (
+          <circle key={`m${k}`} className={`pour__drop pour__drop--${k + 1}`} cx={880 + k * 26} cy={238} r={2.6} fill="#d8d4cb" />
+        ))}
+      </g>
+
+      {/* Site floodlight (glows at night) */}
+      <g>
+        <path d="M600 376V150" stroke="#2a2b2c" strokeWidth={4} />
+        <rect x="586" y="140" width="30" height="12" fill="#2a2b2c" />
+        <path className="night-only site-scene__beam" d="M590 152 L440 376 H760 Z" fill="url(#ss-beam)" />
+        <rect className="night-only" x="588" y="148" width="26" height="5" fill="#fff3c4" />
       </g>
 
       {/* Ground + hoarding tape */}
@@ -187,7 +241,7 @@ export function SiteScene() {
 
       {/* Timber + rebar stacks */}
       {[0, 1, 2, 3].map((r) => (
-        <rect key={r} x={1104 + r * 3} y={366 - r * 8} width={92} height={7} fill={r % 2 ? '#9a6a36' : '#b8854b'} stroke="#6e4a22" strokeWidth={0.8} />
+        <rect key={r} x={1130 + r * 2} y={366 - r * 8} width={68} height={7} fill={r % 2 ? '#9a6a36' : '#b8854b'} stroke="#6e4a22" strokeWidth={0.8} />
       ))}
       {[0, 1, 2, 3, 4].map((k) => (
         <path key={k} d={`M1096 ${374 - k * 3}L1200 ${366 - k * 3}`} stroke="#8a3b12" strokeWidth={2.2} />

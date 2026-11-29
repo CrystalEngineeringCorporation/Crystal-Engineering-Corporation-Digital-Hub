@@ -6,6 +6,7 @@ import { DirectoryView, type CategoryFilter } from '../components/DirectoryView'
 import { EmptyState } from '../components/EmptyState';
 import { StatCard } from '../components/StatCard';
 import { SiteScene } from '../components/site/SiteScene';
+import { Spall } from '../components/site/damage';
 import { useI18n } from '../i18n/useI18n';
 import { asset } from '../lib/asset';
 import { isLaunchable } from '../lib/launcher';
@@ -30,6 +31,8 @@ export function DashboardPage() {
   return (
     <div className="page">
       <section className="hero" aria-labelledby="welcome-title">
+        <Spall seed={3} w={320} h={240} className="hero__spall hero__spall--a" />
+        <Spall seed={23} w={220} h={170} bars={2} className="hero__spall hero__spall--b" />
         <div className="hero__content">
           <p className="hero__eyebrow">{t.brand.tagline}</p>
           <h2 id="welcome-title" className="hero__title">

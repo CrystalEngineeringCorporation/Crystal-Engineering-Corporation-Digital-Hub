@@ -6,6 +6,7 @@ import { useI18n } from '../i18n/useI18n';
 import { useDismiss } from '../lib/useDismiss';
 import { GlobalSearch } from './GlobalSearch';
 import { LanguageSwitch } from './LanguageSwitch';
+import { ThemeToggle } from './site/ThemeToggle';
 
 interface Props {
   meta: RouteMeta;
@@ -52,6 +53,7 @@ export function Topbar({ meta, onOpenMobileNav }: Props) {
 
       <div className="topbar__actions" ref={actionsRef}>
         <LanguageSwitch />
+        <ThemeToggle />
 
         <Link to="/favorites" className="icon-btn hide-sm" aria-label={t.nav.favorites} title={t.nav.favorites}>
           <Star size={19} strokeWidth={1.8} />
