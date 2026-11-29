@@ -1,17 +1,17 @@
 /**
- * "น้องบล็อก" — an original site mascot: a little AAC-block worker built from CSS 3D boxes
- * (hard hat, hi-vis band, stubby legs). It wanders to random spots on screen, turns to face
+ * "น้องบล็อก" — an original site mascot: a little AAC-block site engineer built from CSS 3D boxes
+ * (white hard hat, green hi-vis vest, tablet in one hand, tape measure in the other). It wanders to random spots on screen, turns to face
  * where it walks, idles and looks around, and hops when tapped. Static under reduced motion.
  */
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 
-type BoxProps = { w: number; h: number; d: number; x?: number; y?: number; z?: number; c: string; className?: string; children?: ReactNode };
+type BoxProps = { w: number; h: number; d: number; x?: number; y?: number; z?: number; c: string; className?: string; sideClass?: string; children?: ReactNode };
 
 /** A CSS 3D box centred on (x, y, z). Faces are shaded from one base colour. */
-function Box({ w, h, d, x = 0, y = 0, z = 0, c, className, children }: BoxProps) {
-  const face = (fw: number, fh: number, t: string, shade: number, extra?: ReactNode): ReactNode => (
+function Box({ w, h, d, x = 0, y = 0, z = 0, c, className, sideClass, children }: BoxProps) {
+  const face = (fw: number, fh: number, t: string, shade: number, extra?: ReactNode, side = false): ReactNode => (
     <div
-      className="vx__f"
+      className={`vx__f${side && sideClass ? ` ${sideClass}` : ''}`}
       style={{
         width: fw,
         height: fh,
@@ -26,10 +26,10 @@ function Box({ w, h, d, x = 0, y = 0, z = 0, c, className, children }: BoxProps)
   );
   return (
     <div className={`vx ${className ?? ''}`} style={{ transform: `translate3d(${x}px, ${y}px, ${z}px)` } as CSSProperties}>
-      {face(w, h, `translateZ(${d / 2}px)`, 0, children)}
-      {face(w, h, `rotateY(180deg) translateZ(${d / 2}px)`, -30)}
-      {face(d, h, `rotateY(90deg) translateZ(${w / 2}px)`, -18)}
-      {face(d, h, `rotateY(-90deg) translateZ(${w / 2}px)`, -18)}
+      {face(w, h, `translateZ(${d / 2}px)`, 0, children, true)}
+      {face(w, h, `rotateY(180deg) translateZ(${d / 2}px)`, -30, undefined, true)}
+      {face(d, h, `rotateY(90deg) translateZ(${w / 2}px)`, -18, undefined, true)}
+      {face(d, h, `rotateY(-90deg) translateZ(${w / 2}px)`, -18, undefined, true)}
       {face(w, d, `rotateX(90deg) translateZ(${h / 2}px)`, 16)}
       {face(w, d, `rotateX(-90deg) translateZ(${h / 2}px)`, -40)}
     </div>
@@ -123,17 +123,38 @@ export function SiteBuddy() {
       <div className="buddy__stage">
         <div ref={rig} className="buddy__rig">
           <div className="buddy__bob">
-            {/* AAC block body with face + hi-vis band */}
-            <Box w={34} h={26} d={24} y={-8} c="#e9e7e0" className="buddy__body">
+            {/* AAC block body wearing a green hi-vis vest */}
+            <Box w={34} h={26} d={24} y={-8} c="#e9e7e0" className="buddy__body" sideClass="buddy__vest">
               <span className="buddy__eye buddy__eye--l" />
               <span className="buddy__eye buddy__eye--r" />
               <span className="buddy__mouth" />
-              <span className="buddy__band" />
+              <span className="buddy__badge" />
             </Box>
-            {/* hard hat: dome + brim */}
-            <Box w={28} h={9} d={22} y={-26} c="#f2c230" />
-            <Box w={38} h={3} d={30} y={-21} z={2} c="#e0ad18" />
-            <Box w={6} h={10} d={20} y={-28} c="#f6d35a" />
+            {/* white engineer's hard hat: dome + brim + ridge */}
+            <Box w={28} h={9} d={22} y={-26} c="#f4f4ef" />
+            <Box w={38} h={3} d={30} y={-21} z={2} c="#dedcd4" />
+            <Box w={6} h={10} d={20} y={-28} c="#ffffff" />
+            {/* left arm holding a tablet with a drawing on screen */}
+            <div className="buddy__arm buddy__arm--l">
+              <Box w={6} h={13} d={6} x={-20} y={-6} c="#43c22a" />
+              <div className="buddy__tablet">
+                <Box w={17} h={13} d={2} x={-15} y={0} z={15} c="#1d1f22">
+                  <span className="buddy__screen" />
+                </Box>
+              </div>
+            </div>
+            {/* right arm holding a tape measure */}
+            <div className="buddy__arm buddy__arm--r">
+              <Box w={6} h={13} d={6} x={20} y={-6} c="#43c22a" />
+              <Box w={10} h={10} d={6} x={21} y={4} z={5} c="#f2c230">
+                <span className="buddy__reel" />
+              </Box>
+              <div className="buddy__tape">
+                <Box w={16} h={2} d={4} x={33} y={8} z={5} c="#f6d84a">
+                  <span className="buddy__ticks" />
+                </Box>
+              </div>
+            </div>
           </div>
           {/* legs */}
           <div className="buddy__leg buddy__leg--l">
