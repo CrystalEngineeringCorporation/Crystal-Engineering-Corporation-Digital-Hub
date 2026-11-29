@@ -1,4 +1,4 @@
-import { Bell, ChevronDown, ChevronRight, CircleUser, Info, Menu, Settings, Star } from 'lucide-react';
+import { Bell, ChevronDown, ChevronRight, CircleUser, Info, Menu, Star } from 'lucide-react';
 import { useCallback, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import type { RouteMeta } from '../config/navigation';
@@ -83,10 +83,6 @@ export function Topbar({ meta, onOpenMobileNav }: Props) {
           )}
         </div>
 
-        <Link to="/settings" className="icon-btn hide-sm" aria-label={t.nav.settings} title={t.nav.settings}>
-          <Settings size={19} strokeWidth={1.8} />
-        </Link>
-
         <div className="menu-anchor">
           <button
             type="button"
@@ -118,9 +114,6 @@ export function Topbar({ meta, onOpenMobileNav }: Props) {
               </div>
               <Link role="menuitem" to="/favorites" className="menu-item" onClick={close}>
                 <Star size={16} /> {t.topbar.myFavorites}
-              </Link>
-              <Link role="menuitem" to="/settings" className="menu-item" onClick={close}>
-                <Settings size={16} /> {t.nav.settings}
               </Link>
               <p className="menu-panel__note">
                 <Info size={14} aria-hidden="true" />
