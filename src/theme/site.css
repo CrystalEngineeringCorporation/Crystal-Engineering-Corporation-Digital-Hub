@@ -548,18 +548,23 @@ html[lang='th'] body {
   position: relative;
   z-index: 2;
 }
-.hero__spall {
+.hero__sketch {
   position: absolute;
   z-index: 1;
+  top: -100px;
+  right: 10px;
+  width: min(46%, 640px);
   pointer-events: none;
 }
-.hero__spall--a {
-  right: 18%;
-  top: -40px;
+.hero__sketch .sketch {
+  position: static;
+  display: block;
+  width: 100%;
+  height: auto;
 }
-.hero__spall--b {
-  right: -50px;
-  bottom: 130px;
+/* the wall backdrop already shows this house; on the dashboard it lives in the hero instead */
+.main__inner:has(.hero__sketch) .sketch-backdrop .sketch--house {
+  display: none;
 }
 .hero__eyebrow {
   font-family: var(--font-stencil);
@@ -1636,11 +1641,9 @@ html[lang='th'] .app-card__title {
     margin: 0 -20px;
     height: 200px;
   }
-  .hero__spall--a {
-    display: none;
-  }
-  .hero__spall--b {
-    display: none;
+  .hero__sketch {
+    width: 92%;
+    opacity: 0.45;
   }
   .stat__value {
     font-size: 36px;

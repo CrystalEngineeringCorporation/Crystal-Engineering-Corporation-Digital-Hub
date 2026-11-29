@@ -92,10 +92,10 @@ export function Spall({ seed, w = 260, h = 200, bars = 3, style, className }: { 
 export function PageDamage() {
   return (
     <div className="page-damage" aria-hidden="true">
-      <Spall seed={7} w={300} h={230} style={{ left: '-70px', top: '420px' }} />
-      <Spall seed={19} w={240} h={190} bars={2} style={{ right: '-60px', top: '980px' }} />
-      <Spall seed={41} w={280} h={210} style={{ left: '-40px', top: '1700px' }} />
-      <Spall seed={57} w={220} h={170} bars={2} style={{ right: '-30px', top: '2400px' }} />
+      <Spall seed={3} w={300} h={230} style={{ left: '-80px', top: '980px' }} />
+      <Spall seed={23} w={220} h={170} bars={2} style={{ right: '-70px', top: '1260px' }} />
+      <Spall seed={7} w={280} h={210} style={{ left: '-60px', top: '1900px' }} />
+      <Spall seed={57} w={240} h={180} bars={2} style={{ right: '-50px', top: '2500px' }} />
     </div>
   );
 }

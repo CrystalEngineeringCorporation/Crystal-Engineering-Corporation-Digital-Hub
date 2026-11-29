@@ -186,7 +186,7 @@ function houseLines() {
   return out;
 }
 
-function HouseSketch() {
+export function HouseSketch() {
   const h = houseLines();
   const r = rng(331);
   const trees = [scribble(r, 120, 420, 60, 4), scribble(r, 170, 470, 42, 3), scribble(r, 690, 470, 50, 3), scribble(r, 620, 520, 30, 2)];

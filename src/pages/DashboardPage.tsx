@@ -7,7 +7,7 @@ import { EmptyState } from '../components/EmptyState';
 import { StatCard } from '../components/StatCard';
 import { SiteScene } from '../components/site/SiteScene';
 import { DraftingBoard } from '../components/site/DraftingBoard';
-import { Spall } from '../components/site/damage';
+import { HouseSketch } from '../components/site/SketchBackdrop';
 import { useI18n } from '../i18n/useI18n';
 import { asset } from '../lib/asset';
 import { isLaunchable } from '../lib/launcher';
@@ -32,8 +32,9 @@ export function DashboardPage() {
   return (
     <div className="page">
       <section className="hero" aria-labelledby="welcome-title">
-        <Spall seed={3} w={320} h={240} className="hero__spall hero__spall--a" />
-        <Spall seed={23} w={220} h={170} bars={2} className="hero__spall hero__spall--b" />
+        <div className="hero__sketch" aria-hidden="true">
+          <HouseSketch />
+        </div>
         <div className="hero__content">
           <p className="hero__eyebrow">{t.brand.tagline}</p>
           <h2 id="welcome-title" className="hero__title">
