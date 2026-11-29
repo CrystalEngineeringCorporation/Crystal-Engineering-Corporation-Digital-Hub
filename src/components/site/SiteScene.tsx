@@ -88,6 +88,12 @@ export function SiteScene() {
           <stop offset="0" stopColor="#ffd98a" stopOpacity=".55" />
           <stop offset="1" stopColor="#ffd98a" stopOpacity="0" />
         </linearGradient>
+        <linearGradient id="ss-drum-shade" x1="0" x2="0" y1="0" y2="1">
+          <stop offset="0" stopColor="#fff" stopOpacity=".35" />
+          <stop offset=".28" stopColor="#fff" stopOpacity="0" />
+          <stop offset=".7" stopColor="#000" stopOpacity=".05" />
+          <stop offset="1" stopColor="#000" stopOpacity=".35" />
+        </linearGradient>
         <clipPath id="ss-dc">
           <path d="M170 270 L292 242 L312 286 L306 334 L180 342 Z" />
         </clipPath>
@@ -249,10 +255,14 @@ export function SiteScene() {
         </text>
         <path d="M170 270 L292 242 L312 286 L306 334 L180 342 Z" fill="url(#ss-drum)" stroke="#111" strokeWidth={3} />
         <g clipPath="url(#ss-dc)">
-          <g className="site-scene__drum">
-            <circle cx="241" cy="292" r="47" fill="#fff" stroke="#122f41" strokeWidth={1.5} />
-            <image href={asset('brand/logo-line-white.png')} x="194" y="245" width="94" height="94" />
+          <g className="site-scene__drum-decal">
+            <g className="site-scene__drum">
+              <circle cx="241" cy="292" r="40" fill="none" />
+              <image href={asset('brand/logo-line-white.png')} x="201" y="252" width="80" height="80" opacity=".85" />
+            </g>
           </g>
+          {/* curved-drum shading over the decal so it reads as printed on the drum */}
+          <path d="M170 270 L292 242 L312 286 L306 334 L180 342 Z" fill="url(#ss-drum-shade)" />
         </g>
         <path d="M312 286l20-6v13z" fill="#111" />
         {[72, 214, 280].map((x) => (

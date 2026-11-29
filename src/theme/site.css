@@ -305,7 +305,10 @@ html[lang='th'] body {
 }
 .mixer-spin svg {
   display: block;
-  filter: drop-shadow(2px 2px 0 #000);
+  filter: drop-shadow(1.5px 1.5px 0 #000);
+}
+.site-scene__drum-decal {
+  mix-blend-mode: multiply;
 }
 .mixer-spin__rays {
   transform-box: fill-box;
