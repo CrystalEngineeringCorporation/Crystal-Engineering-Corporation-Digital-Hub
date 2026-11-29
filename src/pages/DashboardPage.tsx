@@ -7,7 +7,8 @@ import { EmptyState } from '../components/EmptyState';
 import { StatCard } from '../components/StatCard';
 import { SiteScene } from '../components/site/SiteScene';
 import { DraftingBoard } from '../components/site/DraftingBoard';
-import { HouseSketch } from '../components/site/SketchBackdrop';
+import { HouseSketch, PlanSketch } from '../components/site/SketchBackdrop';
+import { Spall } from '../components/site/damage';
 import { useI18n } from '../i18n/useI18n';
 import { asset } from '../lib/asset';
 import { isLaunchable } from '../lib/launcher';
@@ -33,6 +34,7 @@ export function DashboardPage() {
     <div className="page">
       <section className="hero" aria-labelledby="welcome-title">
         <div className="hero__sketch" aria-hidden="true">
+          <PlanSketch />
           <HouseSketch />
         </div>
         <div className="hero__content">
@@ -43,6 +45,7 @@ export function DashboardPage() {
           <p className="hero__text">
             {t.dashboard.intro}
           </p>
+          <Spall seed={3} w={260} h={200} className="hero__spall" />
           <div className="hero__actions">
             <Link to="/apps" className="btn btn--gold">
               <LayoutGrid size={16} aria-hidden="true" /> {t.common.browseApps}

@@ -92,7 +92,7 @@ const PLAN_WASH: [number, number, number, number, string][] = [
   [0, 22, 10, 4, 'c'],
 ];
 
-function PlanSketch() {
+export function PlanSketch() {
   const r = rng(907);
   const trees = [
     [22, 3, 2.2],

@@ -548,6 +548,9 @@ html[lang='th'] body {
   position: relative;
   z-index: 2;
 }
+.hero__content {
+  isolation: isolate;
+}
 .hero__sketch {
   position: absolute;
   z-index: 1;
@@ -562,9 +565,28 @@ html[lang='th'] body {
   width: 100%;
   height: auto;
 }
-/* the wall backdrop already shows this house; on the dashboard it lives in the hero instead */
-.main__inner:has(.hero__sketch) .sketch-backdrop .sketch--house {
+.hero__sketch .sketch--plan {
+  position: absolute;
+  left: -14%;
+  top: 170px;
+  width: 58%;
+  transform: rotate(-9deg);
+  transform-origin: 50% 50%;
+}
+.hero__sketch .sketch--house {
+  position: relative;
+}
+/* on the dashboard both drawings live in the hero corner instead of on the wall */
+.main__inner:has(.hero__sketch) .sketch-backdrop {
   display: none;
+}
+/* rusty rebar breaking through beside the "browse apps" button */
+.hero__spall {
+  position: absolute;
+  z-index: -1;
+  left: 220px;
+  top: calc(100% - 105px);
+  pointer-events: none;
 }
 .hero__eyebrow {
   font-family: var(--font-stencil);
@@ -1644,6 +1666,12 @@ html[lang='th'] .app-card__title {
   .hero__sketch {
     width: 92%;
     opacity: 0.45;
+  }
+  .hero__spall {
+    left: auto;
+    right: -80px;
+    top: calc(100% - 95px);
+    transform: scale(0.6);
   }
   .stat__value {
     font-size: 36px;
