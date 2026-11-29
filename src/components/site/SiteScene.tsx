@@ -113,11 +113,6 @@ export function SiteScene() {
           <stop offset=".75" stopColor="#000" stopOpacity=".08" />
           <stop offset="1" stopColor="#000" stopOpacity=".4" />
         </linearGradient>
-        <pattern id="mx-bands" width="46" height="110" patternUnits="userSpaceOnUse" patternTransform="skewX(-38)">
-          <rect x="0" y="0" width="14" height="110" fill="#e2500a" opacity=".85" />
-          <rect x="14" y="0" width="2" height="110" fill="#8a2f05" opacity=".5" />
-          <animateTransform attributeName="patternTransform" type="translate" from="0 0" to="46 0" dur="2.6s" repeatCount="indefinite" additive="sum" />
-        </pattern>
         <clipPath id="mx-drum-clip">
           <path d="M142 300 C140 286 146 276 160 268 C190 250 232 238 268 236 C290 236 306 240 316 246 L318 268 C304 284 280 298 250 308 C214 318 176 320 156 316 C146 312 142 308 142 300 Z" />
         </clipPath>
@@ -281,8 +276,12 @@ export function SiteScene() {
         {/* drum: barrel with painted helical bands that travel as it turns */}
         <path d="M142 300 C140 286 146 276 160 268 C190 250 232 238 268 236 C290 236 306 240 316 246 L318 268 C304 284 280 298 250 308 C214 318 176 320 156 316 C146 312 142 308 142 300 Z" fill="url(#mx-drum)" />
         <g clipPath="url(#mx-drum-clip)">
-          <rect x="130" y="220" width="200" height="110" fill="url(#mx-bands)" />
-          <image className="mixer__decal" href={asset('brand/logo-line-white.png')} x="186" y="246" width="66" height="66" />
+          <g className="mixer__decal">
+            <g className="site-scene__drum">
+              <circle cx="222" cy="279" r="33" fill="none" />
+              <image href={asset('brand/logo-line-white.png')} x="189" y="246" width="66" height="66" />
+            </g>
+          </g>
           <path d="M142 300 C140 286 146 276 160 268 C190 250 232 238 268 236 C290 236 306 240 316 246 L318 268 C304 284 280 298 250 308 C214 318 176 320 156 316 C146 312 142 308 142 300 Z" fill="url(#mx-drum-shade)" />
         </g>
         <path d="M142 300 C140 286 146 276 160 268 C190 250 232 238 268 236 C290 236 306 240 316 246 L318 268 C304 284 280 298 250 308 C214 318 176 320 156 316 C146 312 142 308 142 300 Z" fill="none" stroke="#111" strokeWidth={2.2} />
