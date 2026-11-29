@@ -143,11 +143,13 @@ export const APP_CATALOG: AppDefinition[] = [
     id: 'hr-salary',
     name: 'HR & Salary',
     nameTh: 'บุคคลและเงินเดือน',
-    description: 'Access workforce and salary-management tools.',
-    descriptionTh: 'เข้าถึงเครื่องมือบริหารบุคลากรและเงินเดือน',
+    description:
+      'Salary Tracker: log sites and OT on a calendar and calculate monthly pay, with a printable salary slip.',
+    descriptionTh: 'Salary Tracker (เงินเดือนของเรา) บันทึกไซต์งานและ OT บนปฏิทิน คำนวณเงินเดือนรายเดือน พร้อมสลิป PDF',
     category: 'business',
     icon: 'users',
-    url: '',
+    // Salary Tracker (เงินเดือนของเรา) — repo crystal-ai (GitHub Pages)
+    url: 'https://crystalengineeringcorporation.github.io/crystal-ai/',
     status: 'available',
     openMode: 'new-tab',
   },
